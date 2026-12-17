@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHEON | Тарихи дәуірлер</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --white: #F7FAFF;
+    --ice: #E8F3FF;
+    --light: #DCEEFF;
+    --blue: #78B9E8;
+    --accent: #347DB8;
+    --primary: #28669D;
+    --navy: #153B60;
+    --text: #253B50;
+    --muted: #7891A8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,.95);
+    border-bottom: 1px solid #DFEAF5;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    background: var(--navy);
+    color: white;
+    border-radius: 11px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    color: #FFFFFF;
+    background: #28669D;
+    border: 2px solid #153B60;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .3s ease;
+    box-shadow: 0 4px 12px rgba(21,59,96,.12);
+}
+
+.back-link:hover {
+    background: #153B60;
+    border-color: #78B9E8;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.back-link:hover {
+    color: var(--navy);
+}
+
+/* MAIN */
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 75px 6% 100px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.intro h1 {
+    color: var(--navy);
+    font-size: clamp(32px, 5vw, 49px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+/* ERA CARDS */
+
+.era-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.era {
+    min-height: 175px;
+    padding: 30px 38px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #D9E8F5;
+    border-radius: 19px;
+    background: white;
+    text-decoration: none;
+    color: inherit;
+    transition: .35s ease;
+}
+
+.era::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    right: 100px;
+    top: -125px;
+    border: 1px solid #DCEEFF;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+.era::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    right: 135px;
+    top: -90px;
+    border: 1px dashed #B9D8F0;
+    border-radius: 50%;
+}
+
+.era:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+    box-shadow: 0 15px 35px rgba(21,59,96,.09);
+}
+
+.era:hover::before {
+    transform: scale(1.2);
+}
+
+.era-visual {
+    width: 105px;
+    height: 105px;
+    flex: 0 0 105px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #E8F3FF, #C7E2F8);
+    color: var(--primary);
+    position: relative;
+    z-index: 2;
+}
+
+.era-visual svg {
+    width: 57px;
+    height: 57px;
+}
+
+.era-content {
+    position: relative;
+    z-index: 2;
+}
+
+.era-number {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.era h2 {
+    color: var(--navy);
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.era p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 8px;
+    max-width: 570px;
+}
+
+.era-arrow {
+    margin-left: auto;
+    color: var(--accent);
+    font-size: 32px;
+    position: relative;
+    z-index: 2;
+    transition: .3s;
+}
+
+.era:hover .era-arrow {
+    transform: translateX(8px);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px 7%;
+    border-top: 1px solid #DFEAF5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+footer strong {
+    color: var(--navy);
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    header {
+        height: 68px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    main {
+        padding: 55px 5% 70px;
+    }
+
+    .intro {
+        margin-bottom: 35px;
+    }
+
+    .era {
+        min-height: 145px;
+        padding: 20px;
+        gap: 17px;
+    }
+
+    .era-visual {
+        width: 72px;
+        height: 72px;
+        flex-basis: 72px;
+        border-radius: 13px;
+    }
+
+    .era-visual svg {
+        width: 42px;
+        height: 42px;
+    }
+
+    .era p {
+        font-size: 10px;
+    }
+
+    .era-arrow {
+        font-size: 23px;
+    }
+
+    .era::before {
+        right: -100px;
+    }
+
+    .era::after {
+        right: -65px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+@media(max-width: 400px) {
+    .era {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .era-visual {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+    }
+
+    .era-visual svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .era h2 {
+        font-size: 19px;
+    }
+}
+/* ARCHEON — АЙҚЫН КӨК БОРДЕРЛЕР */
+
+/* Дәуір карточкалары */
+.era {
+    border: 2px solid #B9D8F0;
+    border-radius: 19px;
+    box-shadow: 0 3px 12px rgba(40, 102, 157, 0.04);
+}
+
+/* Карточка ішіндегі белгішелер */
+.era-visual {
+    border: 1.5px solid #A9CDEB;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,0.5);
+}
+
+/* Карточка тақырыптары */
+.era-content {
+    border-left: 2px solid #DCEEFF;
+    padding-left: 18px;
+}
+
+/* Карточканы басқанда және үстіне апарғанда */
+.era:hover {
+    border-color: #347DB8;
+    box-shadow: 0 12px 30px rgba(21,59,96,0.12);
+}
+
+.era:focus-visible {
+    outline: 3px solid #78B9E8;
+    outline-offset: 4px;
+}
+
+/* Жоғарғы және төменгі бөліктер */
+header {
+    border-bottom: 2px solid #B9D8F0;
+}
+
+footer {
+    border-top: 2px solid #B9D8F0;
+}
+
+/* Мобильді нұсқа */
+@media(max-width:650px) {
+    .era-content {
+        padding-left: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="negizgi.html" class="logo">
+        <div class="logo-icon">A</div>
+        ARCHEON
+    </a>
+
+    <a href="negizgi.html" class="back-link">
+        ← Басты бетке оралу
+    </a>
+</header>
+
+<main>
+
+    <section class="intro">
+        <h1>Тарихи дәуірлер</h1>
+    </section>
+
+    <section class="era-list">
+
+        <!-- ТАС ДӘУІРІ -->
+
+        <a href="stone.html" class="era">
+
+            <div class="era-visual">
+                <svg viewBox="0 0 100 100" fill="none"
+                     stroke="currentColor" stroke-width="3"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 12 L78 35 L88 65 L65 87
+                             L30 82 L12 55 L25 25 Z"/>
+                    <path d="M50 12 L45 47 L12 55
+                             M45 47 L78 35 M45 47 L65 87
+                             M45 47 L88 65"/>
+                </svg>
+            </div>
+
+            <div class="era-content">
+                <div class="era-number">01 / PERIOD</div>
+                <h2>Тас дәуірі</h2>
+                <p>
+                    Алғашқы адамдар, тас еңбек құралдары,
+                    аңшылық пен терімшілік және ежелгі тұрақтар.
+                </p>
+            </div>
+
+            <span class="era-arrow">→</span>
+        </a>
+
+        <!-- ҚОЛА ДӘУІРІ -->
+
+        <a href="bronze.html" class="era">
+
+            <div class="era-visual">
+                <svg viewBox="0 0 100 100" fill="none"
+                     stroke="currentColor" stroke-width="3"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 12 V70"/>
+                    <path d="M27 30 L50 12 L73 30"/>
+                    <path d="M27 30 L27 43 Q50 58 73 43 L73 30"/>
+                    <path d="M27 43 L20 78 H80 L73 43"/>
+                    <path d="M38 78 V88 M62 78 V88"/>
+                    <path d="M38 88 H62"/>
+                </svg>
+            </div>
+
+            <div class="era-content">
+                <div class="era-number">02 / PERIOD</div>
+                <h2>Қола дәуірі</h2>
+                <p>
+                    Металлургияның дамуы, қола құралдар,
+                    мал шаруашылығы және Беғазы-Дәндібай мәдениеті.
+                </p>
+            </div>
+
+            <span class="era-arrow">→</span>
+        </a>
+
+        <!-- ТЕМІР ДӘУІРІ -->
+
+        <a href="iron.html" class="era">
+
+            <div class="era-visual">
+                <svg viewBox="0 0 100 100" fill="none"
+                     stroke="currentColor" stroke-width="3"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 10 L59 37 L87 25 L68 48
+                             L90 66 L61 62 L50 90
+                             L39 62 L10 66 L32 48
+                             L13 25 L41 37 Z"/>
+                    <circle cx="50" cy="50" r="9"/>
+                </svg>
+            </div>
+
+            <div class="era-content">
+                <div class="era-number">03 / PERIOD</div>
+                <h2>Темір дәуірі</h2>
+                <p>
+                    Сақ тайпалары, аң стилі, темір өңдеу
+                    және ежелгі қорғандар.
+                </p>
+            </div>
+
+            <span class="era-arrow">→</span>
+        </a>
+
+        <!-- ТАСМОЛА МӘДЕНИЕТІ -->
+
+        <a href="tasmola.html" class="era">
+
+            <div class="era-visual">
+                <svg viewBox="0 0 100 100" fill="none"
+                     stroke="currentColor" stroke-width="3"
+                     stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M10 75 Q25 48 40 75"/>
+                    <path d="M35 75 Q50 35 65 75"/>
+                    <path d="M60 75 Q75 48 90 75"/>
+
+                    <path d="M8 77 H92"/>
+                    <path d="M42 75 L30 88"/>
+                    <path d="M58 75 L70 88"/>
+                    <path d="M30 88 L15 88"/>
+                    <path d="M70 88 L85 88"/>
+
+                    <path d="M50 35 V18"/>
+                    <path d="M43 25 L50 18 L57 25"/>
+                </svg>
+            </div>
+
+            <div class="era-content">
+                <div class="era-number">04 / CULTURE</div>
+                <h2>Тасмола мәдениеті</h2>
+                <p>
+                    Орталық Қазақстандағы ерте темір дәуірінің
+                    археологиялық мәдениеті, мұртты обалар,
+                    жерлеу дәстүрі және аң стиліндегі бұйымдар.
+                </p>
+            </div>
+
+            <span class="era-arrow">→</span>
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>ARCHEON</strong>
+    <span>© 2026 ARCHEON | DIGITAL ARCHAEOLOGY</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1613 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHEON | Зерттеу кеңістігі</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --white: #F7FAFF;
+    --ice: #E8F3FF;
+    --light: #DCEEFF;
+    --blue: #78B9E8;
+    --accent: #347DB8;
+    --primary: #28669D;
+    --navy: #153B60;
+    --text: #253B50;
+    --muted: #7891A8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--white);
+    color: var(--text);
+}
+
+/* HEADER */
+
+header {
+    background: rgba(255,255,255,.95);
+    border-bottom: 2px solid #28669D;
+    padding: 0 5%;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: var(--navy);
+    color: white;
+    font-size: 21px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #506C85;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--accent);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.lang {
+    padding: 9px 13px;
+    border: 1px solid #DCE8F3;
+    border-radius: 8px;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* MAIN */
+
+main {
+    max-width: 1440px;
+    margin: auto;
+    padding: 16px 5% 70px;
+}
+
+/* HEADER BACK LINK */
+
+.header-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    color: #28669D;
+    background: #F3F8FD;
+    border: 1px solid #D9E8F5;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.header-back:hover {
+    background: #153B60;
+    color: #FFFFFF;
+    border-color: #153B60;
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+    margin-bottom: 10px;
+}
+
+.page-heading small {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.page-heading h1 {
+    color: var(--navy);
+    font-size: 29px;
+    margin-top: 0;
+    font-weight: 800;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* NEWS SECTION */
+
+.news-section {
+    background: #FFFFFF;
+    border: 2px solid #28669D;
+    border-radius: 22px;
+    padding: 28px 30px 22px;
+    box-shadow: 0 8px 30px rgba(21,59,96,0.045);
+    margin-top: 8px;
+    margin-bottom: 28px;
+    position: relative;
+}
+
+.news-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 19px;
+}
+
+.news-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.news-title h2 {
+    font-size: 20px;
+    color: var(--navy);
+}
+
+.news-indicator {
+    width: 8px;
+    height: 8px;
+    background: #4B9BD5;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #DCEEFF;
+}
+
+/* NEWS CAROUSEL */
+
+.news-window {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 15px;
+}
+
+.news-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 3px 2px 15px;
+
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+}
+
+.news-track::-webkit-scrollbar {
+    display: none;
+}
+
+.news-track.dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+}
+
+.news-card {
+    flex: 0 0 calc(75% - 10px);
+    min-width: 0;
+    height: 380px;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    background: white;
+    border: 2px solid #28669D;
+    border-radius: 20px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    cursor: pointer;
+    transition: border-color .3s, box-shadow .3s;
+}
+
+.news-card:hover {
+    border-color: #A8CFEF;
+    box-shadow: 0 15px 40px #153B6010;
+}
+
+/* ARCHEON STORIES */
+.archeon-stories {
+    background: #FFFFFF;
+    border: 2px solid #28669D;
+    border-radius: 20px;
+    padding: 22px 25px 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(21,59,96,.04);
+}
+.stories-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.stories-heading h2 {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.stories-heading span {
+    color: var(--muted);
+    font-size: 10px;
+}
+.stories-list {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 3px 2px 7px;
+}
+.stories-list::-webkit-scrollbar { display: none; }
+.story-item {
+    flex: 0 0 78px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+.story-circle {
+    width: 76px;
+    height: 76px;
+    padding: 3px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--ice);
+    overflow: hidden;
+    transition: .25s ease;
+}
+.story-circle img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.story-item:hover .story-circle {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(52,125,184,.2);
+    border-color: var(--navy);
+}
+.story-item span {
+    color: var(--text);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+}
+
+/* STORIES VIEWER */
+.story-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(10,31,50,.72);
+    backdrop-filter: blur(7px);
+}
+.story-modal.show { display: flex; }
+.story-viewer {
+    position: relative;
+    width: min(390px, 92vw);
+    height: min(680px, 92vh);
+    min-height: 420px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #DCEEFF;
+    box-shadow: 0 25px 80px rgba(0,0,0,.28);
+}
+.story-viewer-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: linear-gradient(145deg,#153B60,#78B9E8);
+}
+.story-viewer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,rgba(10,31,50,.45),transparent 35%,rgba(10,31,50,.55));
+    pointer-events: none;
+}
+.story-progress {
+    position: absolute;
+    z-index: 3;
+    top: 13px;
+    left: 13px;
+    right: 13px;
+    display: flex;
+    gap: 4px;
+}
+.story-progress span {
+    height: 3px;
+    flex: 1;
+    border-radius: 5px;
+    background: rgba(255,255,255,.45);
+}
+.story-progress span.active { background: #FFFFFF; }
+.story-viewer-top {
+    position: absolute;
+    z-index: 4;
+    top: 27px;
+    left: 16px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+}
+.story-close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+.story-caption {
+    position: absolute;
+    z-index: 4;
+    left: 24px;
+    right: 24px;
+    bottom: 45px;
+    color: #FFFFFF;
+    text-align: center;
+    text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+.story-caption h3 { font-size: 23px; margin-bottom: 10px; }
+.story-caption p { font-size: 13px; line-height: 1.7; }
+.story-hit {
+    position: absolute;
+    z-index: 5;
+    top: 75px;
+    bottom: 0;
+    width: 35%;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.story-hit.prev { left: 0; }
+.story-hit.next { right: 0; width: 65%; }
+@media(max-width: 750px) {
+    .archeon-stories { padding: 18px 14px; }
+    .stories-list { justify-content: flex-start; gap: 14px; }
+    .story-item { flex-basis: 70px; }
+    .story-circle { width: 68px; height: 68px; }
+    .stories-heading span { display: none; }
+    .story-viewer { width: min(390px,94vw); height: min(680px,90vh); }
+}
+
+
+/* POSTER */
+
+.poster {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    background: #DCEEFF;
+}
+
+.poster-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: transform .5s;
+    pointer-events: none;
+}
+
+.news-card:hover .poster-image {
+    transform: scale(1.045);
+}
+
+.poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(21,59,96,.12),
+        transparent 40%,
+        rgba(21,59,96,.25)
+    );
+    z-index: 2;
+    pointer-events: none;
+}
+
+.poster-label {
+    position: absolute;
+    z-index: 3;
+    left: 22px;
+    top: 20px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: #FFFFFFE8;
+    color: var(--navy);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* NEWS CONTENT */
+
+.news-content {
+    padding: 34px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.news-category {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.news-content h3 {
+    color: var(--navy);
+    font-size: 23px;
+    line-height: 1.4;
+    font-weight: 800;
+}
+
+.news-content p {
+    color: #71879B;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.news-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.news-date {
+    color: #91A5B7;
+    font-size: 10px;
+}
+
+.read-more {
+    border: none;
+    background: var(--ice);
+    color: var(--primary);
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* PROGRESS */
+
+.carousel-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #EDF3F9;
+    padding-top: 15px;
+    margin-top: 12px;
+}
+
+.progress {
+    width: 180px;
+    height: 4px;
+    background: #DFEAF5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 33%;
+    background: var(--accent);
+    border-radius: 10px;
+    transition: width .2s;
+}
+
+.counter {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* OTHER NEWS */
+
+.other-heading {
+    margin-top: 45px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.other-heading h2 {
+    font-size: 20px;
+    color: var(--navy);
+}
+
+.other-heading span {
+    font-size: 11px;
+    color: var(--accent);
+}
+
+.news-list {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.small-card {
+    padding: 23px;
+    background: white;
+    border: 1px solid #E2ECF5;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.small-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+}
+
+.small-card .number {
+    color: #78B9E8;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.small-card h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.small-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+/* NEWS READING MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 31, 50, .72);
+    z-index: 100;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(7px);
+}
+.modal.show { display: flex; }
+
+.modal-box {
+    background: #FFFFFF;
+    width: min(900px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid #D9E8F5;
+    border-radius: 22px;
+    padding: 34px 40px 38px;
+    position: relative;
+    box-shadow: 0 24px 70px rgba(10,31,50,.28);
+}
+.close {
+    position: sticky;
+    float: right;
+    top: 0;
+    margin: -8px -12px 8px 15px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #D9E8F5;
+    background: var(--ice);
+    color: var(--navy);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 23px;
+    line-height: 1;
+}
+.modal-box small {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin: 5px 45px 10px 0;
+}
+.modal-date {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+.modal-box h2 {
+    color: var(--navy);
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.35;
+    margin: 8px 0 20px;
+}
+.modal-image {
+    display: block;
+    width: 100%;
+    max-height: 390px;
+    object-fit: cover;
+    border-radius: 15px;
+    background: var(--ice);
+    margin: 0 0 22px;
+}
+.modal-box p {
+    color: #526F89;
+    line-height: 1.9;
+    font-size: 14px;
+    white-space: pre-line;
+    margin-top: 12px;
+}
+.source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    padding: 13px 17px;
+    border-radius: 10px;
+    background: var(--ice);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s ease;
+}
+.source-link:hover { background: var(--light); color: var(--navy); }
+@media(max-width: 600px) {
+    .modal { padding: 12px; }
+    .modal-box { padding: 24px 20px 28px; max-height: 92vh; }
+    .modal-image { max-height: 250px; }
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 28px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer strong {
+    letter-spacing: 2px;
+}
+
+footer p {
+    color: #BBD3E8;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .header-back {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .news-card {
+        flex-basis: 90%;
+    }
+}
+
+@media(max-width: 750px) {
+    header {
+        height: auto;
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 15px 5%;
+        gap: 12px;
+    }
+
+    .header-right {
+        margin-left: auto;
+    }
+
+    nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    main {
+        padding: 30px 5%;
+    }
+
+    .news-section {
+        padding: 18px 14px;
+        border-radius: 16px;
+    }
+
+    .news-card {
+        flex-basis: 92%;
+        height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .poster {
+        min-height: 240px;
+    }
+
+    .news-content {
+        padding: 25px;
+    }
+
+    .news-list {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+
+@media(max-width: 420px) {
+    .news-card {
+        flex-basis: 100%;
+    }
+
+    .news-content h3 {
+        font-size: 19px;
+    }
+
+    .poster {
+        min-height: 200px;
+    }
+}
+
+#newsModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+#newsModal.show {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="basty.html" class="logo">
+        <div class="logo-icon">A</div>
+        ARCHEON
+    </a>
+
+    <nav>
+        <a href="negizgi.html" class="active">Басты бет</a>
+        <a href="dauyr.html">Дәуірлер</a>
+        <a href="ai.html">ARCHEON AI</a>
+        <a href="map.html">Интерактивті карта</a>
+        <a href="reconstruction.html">3D реконструкция</a>
+        <a href="adeb.html">Пайдаланылған әдебиеттер</a>
+    </nav>
+
+    <div class="header-right">
+        <a href="basty.html" class="header-back"><span>←</span> Басты бетке оралу</a>
+        <div class="lang">ҚАЗ ▾</div>
+    </div>
+
+</header>
+
+<main>
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+        <h1>Зерттеу кеңістігі</h1>
+    </div>
+
+    <!-- NEWS SECTION -->
+
+    <section class="news-section">
+
+        <div class="news-top">
+
+            <div class="news-title">
+                <div class="news-indicator"></div>
+                <h2>Соңғы жаңалықтар</h2>
+            </div>
+
+        </div>
+
+        <!-- ARCHEON STORIES -->
+        <section class="archeon-stories" aria-label="ARCHEON Stories">
+            <div class="stories-heading">
+                <h2>ARCHEON STORIES</h2>
+                <span>Қызықты әлемге саяхат</span>
+            </div>
+            <div class="stories-list" id="storiesList"></div>
+        </section>
+
+        <div class="news-window">
+
+            <div class="news-track" id="newsTrack">
+
+                <!-- NEWS 1 -->
+
+                <article class="news-card" data-news-index="0">
+
+                    <div class="poster">
+
+                        <div class="poster-label">
+                            ARCHAEOLOGICAL DISCOVERY
+                        </div>
+
+                        <img
+                            class="poster-image"
+                            src="n1.jpg"
+                            alt="Сақ дәуірінің алтын аю әшекейі">
+
+                    </div>
+
+                    <div class="news-content">
+
+                        <div class="news-category">
+                            САҚ ДӘУІРІ • АРХЕОЛОГИЯ
+                        </div>
+
+                        <h3>
+                            Алматыда сақ дәуіріне жататын
+                            алтын аю әшекейі табылды
+                        </h3>
+
+                        <p>
+                            Қарағайлы қорымындағы археологиялық
+                            қазба барысында Қазақстан үшін
+                            бірегей алтын мүсінше анықталды.
+                        </p>
+
+                        <div class="news-meta">
+                            <span class="news-date">2026 ЖЫЛ</span>
+                            <button class="read-more" type="button" onclick="event.stopPropagation(); openNews(0);">ОҚУ →</button>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- NEWS 2 -->
+
+                <article class="news-card" data-news-index="1">
+
+                    <div class="poster">
+
+                        <div class="poster-label">
+                            SCIENTIFIC RESEARCH
+                        </div>
+
+                        <img
+                            class="poster-image"
+                            src="n2.jpg"
+                            alt="Боралдай сақ қорғандары">
+
+                    </div>
+
+                    <div class="news-content">
+
+                        <div class="news-category">
+                            ЗАМАНАУИ АРХЕОЛОГИЯ
+                        </div>
+
+                        <h3>
+                            Боралдай сақ қорғандарында
+                            геофизикалық зерттеулер жүргізілді
+                        </h3>
+
+                        <p>
+                            Заманауи ғылыми әдістер арқылы
+                            археологиялық ескерткіштердің
+                            жер астындағы құрылымы зерттелді.
+                        </p>
+
+                        <div class="news-meta">
+                            <span class="news-date">ҒЫЛЫМИ ЗЕРТТЕУ</span>
+                            <button class="read-more" type="button" onclick="event.stopPropagation(); openNews(1);">ОҚУ →</button>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- NEWS 3 -->
+
+                <article class="news-card" data-news-index="2">
+
+                    <div class="poster">
+
+                        <div class="poster-label">
+                            SACRED HERITAGE
+                        </div>
+
+                        <img
+                            class="poster-image"
+                            src="n3.jpg"
+                            alt="Сақ дәуірінің археологиялық жәдігерлері">
+
+                    </div>
+
+                    <div class="news-content">
+
+                        <div class="news-category">
+                            ЕРТЕ ТЕМІР ДӘУІРІ
+                        </div>
+
+                        <h3>
+                            Алматыда сақ жауынгерінің
+                            жерленуі табылды
+                        </h3>
+
+                        <p>
+                            Археологиялық қазба барысында
+                            алтын және күміс бұйымдармен
+                            безендірілген жерлеу орны анықталды.
+                        </p>
+
+                        <div class="news-meta">
+                            <span class="news-date">2022 ЖЫЛ</span>
+                            <button class="read-more" type="button" onclick="event.stopPropagation(); openNews(2);">ОҚУ →</button>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+        <!-- PROGRESS -->
+
+        <div class="carousel-bottom">
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="counter" id="counter">
+                01 / 03
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- OTHER NEWS -->
+
+    <section>
+
+        <div class="other-heading">
+            <h2>Ғылыми ақпарат</h2>
+            <span>ARCHEON JOURNAL</span>
+        </div>
+
+        <div class="news-list">
+
+            <div class="small-card">
+                <div class="number">01</div>
+
+                <h3>Археологиялық зерттеулер</h3>
+
+                <p>
+                    Қазақстан аумағындағы жаңа зерттеулер,
+                    қазба жұмыстары мен ғылыми жаңалықтар.
+                </p>
+            </div>
+
+            <div class="small-card">
+                <div class="number">02</div>
+
+                <h3>Тарихи мұра</h3>
+
+                <p>
+                    Ежелгі мәдениеттер мен археологиялық
+                    ескерткіштер туралы ақпарат.
+                </p>
+            </div>
+
+            <div class="small-card">
+                <div class="number">03</div>
+
+                <h3>Цифрлық археология</h3>
+
+                <p>
+                    Археология саласындағы жаңа
+                    технологиялар мен цифрлық әдістер.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>ARCHEON</strong>
+    <p>© 2026 ARCHEON | DIGITAL ARCHAEOLOGY PLATFORM</p>
+</footer>
+
+<!-- ARCHEON STORIES VIEWER -->
+<div class="story-modal" id="storyModal" onclick="closeStoryOutside(event)" aria-hidden="true">
+    <div class="story-viewer">
+        <img class="story-viewer-image" id="storyViewerImage" src="s1.jpg" alt="ARCHEON story">
+        <div class="story-progress" id="storyProgress"></div>
+        <div class="story-viewer-top">
+            <span id="storyViewerName">ARCHEON</span>
+            <button class="story-close" type="button" onclick="closeStory()" aria-label="Жабу">×</button>
+        </div>
+        <div class="story-caption">
+            <h3 id="storyViewerTitle"></h3>
+            <p id="storyViewerText"></p>
+        </div>
+        <button class="story-hit prev" type="button" onclick="changeStory(-1)" aria-label="Алдыңғы story"></button>
+        <button class="story-hit next" type="button" onclick="changeStory(1)" aria-label="Келесі story"></button>
+    </div>
+</div>
+
+<!-- NEWS MODAL -->
+
+<div class="modal" id="newsModal" onclick="closeOutside(event)">
+
+    <div class="modal-box">
+
+        <button class="close" type="button" onclick="event.stopPropagation(); closeNews();" aria-label="Жабу">×</button>
+
+        <small id="modalCategory">ARCHAEOLOGY</small>
+        <span class="modal-date" id="modalDate"></span>
+
+        <h2 id="modalTitle"></h2>
+        <img class="modal-image" id="modalImage" src="n1.jpg" alt="Археологиялық жаңалық">
+        <p id="modalText"></p>
+
+        <a id="modalSource"
+           class="source-link"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+            РЕПОРТАЖДЫҢ ТОЛЫҚ НҰСҚАСЫН ОҚУ →
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+/* NEWS DATA */
+
+const news = [
+
+    {
+        category: "САҚ ДӘУІРІ • АРХЕОЛОГИЯ",
+        date: "2026 ЖЫЛ",
+        image: "n1.jpg",
+
+        title: "Алматыдағы Қарағайлы қорымынан сақ дәуіріне жататын бірегей алтын әшекей табылды",
+
+        text: `2026 жылы Алматы қаласы әкімдігінің қолдауымен Алматы қаласы музейлер бірлестігі Наурызбай ауданының аумағында орналасқан Қарағайлы қорымындағы ерте темір дәуірінің сақ кезеңіне жататын обада шұғыл археологиялық қазба жұмыстарын жүргізді. Зерттеу барысында бірегей алтын бұйым мен көптеген адам сүйегі табылды.
+
+Обаның диаметрі 25–26 метр, биіктігі шамамен 2,5 метр. Қорымды зерттеу нәтижелеріне негізделген алдын ала мерзімдеу бойынша ескерткіш сақ дәуіріне, яғни біздің заманымызға дейінгі IV–III ғасырларға жатады. Қорған ежелгі заманда-ақ тоналған. Тонаушылар қазған шұңқырдың көлемі – 3 метр.
+
+Қазба жұмыстары барысында археологтер көптеген адам сүйегін анықтады. Алдын ала болжам бойынша, обада төрт ересек адам мен үш бала жерленген болуы мүмкін. Алайда жерленген адамдардың нақты саны әзірге анықталған жоқ.
+
+Адам сүйектерінен бөлек, сақ дәуіріне тән қыш ыдыстардың сынықтары табылды. Тонау салдарынан археологиялық жәдігерлердің басым бөлігі ретсіз шашылып қалған.
+
+Табылған олжалардың ішінде ерекше құндысы – аю бейнесінде құйылған шағын алтын мүсінше. Ғалымдардың болжамынша, бұл бұйым бас киімді әшекейлеуге арналған. Алтын әшекейдегі арнайы тесіктер оның бас киімге тігіліп бекітілгенін аңғартады.
+
+Мұндай бұйымдар сақ дәуіріндегі киім үлгілеріне тән. Осыған ұқсас жәдігерлер басқа археологиялық ескерткіштерден де белгілі. Атап айтқанда, «Алтын адамның» бас киімінен арқар бейнесіндегі алтын әшекей табылған. Ал 2014 жылы Көкқайнар қорымынан бас киімнің сәндік элементі болған барыс мүсіншесі анықталған.
+
+«Қарағайлы қорымындағы зерттеу жұмыстары жалғасуда. Жерлеу рәсімінің ерекшеліктерін нақтылау және жерленген адамдардың санын анықтау мақсатында қосымша ғылыми талдаулар жүргізу жоспарланып отыр. Бұл жұмыстарға антрополог мамандар да тартылады. Бір обадан адам сүйектерінің әдеттен тыс көп табылуы ерекше қызығушылық тудырып отыр. Өйткені мұндай жерлеу орындары Қазақстан аумағында сирек кездеседі. Әдетте осындай көлемдегі обаларға бір немесе екі адам жерленген», – дейді «Алматы қаласы музейлер бірлестігі» КМҚК-нің аға ғылыми қызметкері Марат Мұғалұлы Нұрпейісов.
+
+«Аю бейнесіндегі алтын мүсінше – Қазақстан үшін бірегей жәдігер. Бұған дейін елімізде мұндай олжа кездеспеген. Бұл жаңалық Қара теңіз маңынан Алтайға дейінгі бүкіл Еуразия кеңістігіндегі мәдени байланыс пен ұқсастықты зерттеуге мүмкіндік береді», – дейді «Алматы қаласы музейлер бірлестігі» КМҚК директоры Ләззат Құдайбергенқызы Сағындықова.
+
+Археологиялық зерттеулер толық аяқталып, табылған материалдарға қажетті ғылыми өңдеу жұмыстары жүргізілгеннен кейін аса құнды жәдігерлерді Алматы музейінің экспозициясына енгізіп, көпшілік назарына ұсыну жоспарланып отыр.`,
+
+        source: "https://www.gov.kz/org/almaty/press/news/details/1324393?lang=kk"
+    },
+
+    
+{
+    category: "ЗАМАНАУИ АРХЕОЛОГИЯ",
+    date: "ҒЫЛЫМИ ЗЕРТТЕУ",
+    image: "n2.jpg",
+
+    title: "Боралдай сақ қорғандарында геофизикалық зерттеулер жүргізілді",
+
+    text: `Алматы қаласы музейлер бірлестігі Италияның GEOSTUDY ASTIER s.r.l және Францияның DUALEST SAS компанияларымен бірлесіп, Боралдай сақ қорғандарында геофизикалық зерттеулер жүргізді.
+
+Бұған дейін 2015 және 2018 жылдары ескерткіш аумағында геосканерлеу жұмыстары жүргізіліп, жер астында жасырын жатқан құрылымдардың кейбір элементтері анықталған болатын. Алайда бұрынғы әдістер үлкен қорғандардың үйінділерін толық зерттеуге мүмкіндік бермеді.
+
+Заманауи технологиялар мен жаңа құрылғылардың көмегімен археологиялық нысандарды 10–15 метр тереңдікке дейін зерттеу мүмкіндігі пайда болды. Бұл жұмыстар ескерткіштерге зиян келтірмей, олардың ішкі құрылымын анықтауға бағытталған.
+
+Зерттеулер барысында геосканерлеумен қатар басқа да геофизикалық әдістерді қолдану жоспарланды. Алынған мәліметтер қорғандардың құрылымы мен тарихын тереңірек түсінуге мүмкіндік береді.
+
+Боралдай қорымын зерттеу жұмыстары ескерткішті ЮНЕСКО-ның Бүкіләлемдік мұралар тізіміне енгізуге дайындық аясында да маңызды рөл атқарады.
+
+Боралдай қорғандары Алматы қаласының солтүстік-батыс бөлігіндегі Боралдай үстіртінде орналасқан. Бұл – Алматы аумағында сақталған бірегей элиталық сақ қорымдарының бірі.`,
+
+    source: "https://www.almatymuseums.kz/kartochka-media-novosti-stati-i-t-d/novost-23"
+},
+
+
+   
+
+{
+    category: "ЕРТЕ ТЕМІР ДӘУІРІ",
+    date: "2022 ЖЫЛ",
+    image: "n3.jpg",
+
+    title: "Алматыда сақ жауынгерінің жерленген орны табылды",
+
+    text: `2022 жылғы 16 қазанда Алматы қаласының Алатау ауданы аумағындағы ерте темір дәуірінің авариялық қорғандарында археологиялық қазба жұмыстары жүргізілді. Зерттеу барысында б.з.д. V–II ғасырларға жататын сақ жауынгерінің жартылай бұзылмаған жерлеу орны табылды.
+
+ҚАЗБА ЖҰМЫСТАРЫ
+
+Археологтер қабір шұңқырын зерттеу кезінде жауынгердің сүйектерін 3 метрден астам тереңдікте орналасқан ағаш жәшіктің ішінен анықтады. Жерлеу орнының сақталу ерекшелігі бұл олжаны ғылыми тұрғыдан маңызды етеді.
+
+ТАБЫЛҒАН ЖӘДІГЕРЛЕР
+
+Қабірден алтынмен безендірілген қылыштың сынықтары, аң стилінде жасалған бейнелері бар алтын киім әшекейлері және күміс қорытпасынан жасалған бұйымдар табылды.
+
+Алтын әшекейлер мен қару-жарақ бөлшектері сақ дәуіріндегі жауынгерлердің киім үлгісі мен материалдық мәдениеті туралы мәлімет береді.
+
+ҒЫЛЫМИ МАҢЫЗЫ
+
+Алматы қаласы музейлер бірлестігінің директоры Ләззат Сағындықованың айтуынша, мұндай құнды олжалар сирек кездеседі. Бұған дейін алтыннан жасалған киім әшекейлері 2014 жылы табылған болатын.
+
+Зерттеу нәтижелері Алматы аумағындағы сақ дәуірінің жерлеу дәстүрін, жауынгерлердің қару-жарағы мен әшекей бұйымдарын тереңірек зерттеуге мүмкіндік береді.
+
+Табылған археологиялық жәдігерлер ғылыми зерттеу мен консервациядан кейін музей қорында сақталып, көпшілік назарына ұсынылуы мүмкін.`,
+
+    source: "https://www.gov.kz/memleket/entities/almaty/press/news/details/442414?lang=kk"
+}
+];
+
+
+/* ARCHEON STORIES DATA — 6 кружок, әрқайсысында 6 сторис */
+const stories = [
+    {
+        name: "Akzhol",
+        cover: "s1.jpg",
+        slides: [
+    { image: "m1.png", title: "ARCHEON жобасы", text: "ARCHEON — Қазақстанның археологиялық мұрасын цифрлық форматта танытуға арналған жоба. Оның мақсаты — тарихты заманауи әрі қолжетімді түрде көрсету." },
+    { image: "m2.png", title: "Жобаның идеясы", text: "Жобаның негізгі идеясы — археологиялық ескерткіштер, жәдігерлер мен тарихи кезеңдер туралы ақпаратты бір кеңістікке жинақтау." },
+    { image: "m3.png", title: "Сайтты әзірлеу", text: "Сайттың құрылымы, бөлімдері және көрнекі материалдары пайдаланушыға тарихи ақпаратты ыңғайлы қабылдауға көмектесу үшін әзірленді." },
+    { image: "m4.png", title: "Цифрлық мүмкіндіктер", text: "Интерактивті карта, 3D реконструкция және ARCHEON AI сияқты бөлімдер археологияны цифрлық технологиялармен байланыстырады." },
+    { image: "m5.png", title: "Зерттеу үдерісі", text: "Жоба барысында тарихи деректерді жинау, тексеру, жүйелеу және оларды түсінікті мәтін мен визуалды материалға айналдыру жұмыстары жүргізіледі." },
+    { image: "m6.png", title: "Біздің мақсатымыз", text: "Қазақстанның бай археологиялық мұрасын кеңінен танытып, жастардың тарих пен археологияға қызығушылығын арттыру." }
+]
+    },
+    {
+        name: "Aigerim",
+        cover: "s2.jpg",
+        slides: [
+    { image: "l1.png", title: "ARCHEON командасы", text: "ARCHEON — тарих пен цифрлық технологияны біріктіретін ортақ жоба. Командалық жұмыс оның мазмұны мен көрінісін қалыптастыруға көмектеседі." },
+    { image: "l2.png", title: "Тарихқа қызығушылық", text: "Тарихи деректерді зерттеу өткен қоғамдардың өмірін, мәдениетін және дүниетанымын тереңірек түсінуге мүмкіндік береді." },
+    { image: "l3.png", title: "Ақпаратты жүйелеу", text: "Әр бөлімге арналған материалдар тақырып бойынша іріктеліп, оқырманға түсінікті ретпен ұсынылады." },
+    { image: "l4.png", title: "Визуалды мазмұн", text: "Суреттер мен иллюстрациялар тарихи нысандарды көзбен тануға және мәтіндегі ақпаратты жақсырақ түсінуге көмектеседі." },
+    { image: "l5.png", title: "Бірлескен жұмыс", text: "Жобаны дамытуда идея алмасу, міндеттерді бөлісу және нәтижені бірге тексеру маңызды орын алады." },
+    { image: "l6.png", title: "Ортақ нәтиже", text: "ARCHEON командасының мақсаты — Қазақстанның археологиялық мұрасын қызықты, мазмұнды және заманауи форматта таныстыру." }
+]
+    },
+    {
+        name: "Артефактілер",
+        cover: "s3.jpg",
+        slides: [
+            { image: "a1.png", title: "Сақтардың алтын әшекейлері", text: "Сақ шеберлері алтыннан киімге тағылатын әшекейлер, салпыншақтар мен сәндік қапсырмалар жасаған. Мұндай бұйымдар ежелгі зергерлік өнерді танытады." },
+            { image: "a2.png", title: "Аң стиліндегі өнер", text: "Сақ өнерінде бұғы, барыс, арқар және жыртқыш аң бейнелері кең тараған. Жануарлар көбіне қозғалыс үстінде бейнеленген." },
+            { image: "a3.png", title: "Алтын адамның әшекейлері", text: "Есік қорғанынан табылған жауынгердің киімі алтын әшекейлермен безендірілген. Бұл жәдігер сақ дәуіріндегі сәндік дәстүрді танытады." },
+            { image: "a4.png", title: "Ежелгі қару-жарақ", text: "Археологиялық қазбалардан жебе ұштары, қанжарлар және семсер бөлшектері кездеседі. Олар ежелгі жауынгерлердің жабдықтары туралы мәлімет береді." },
+            { image: "a5.png", title: "Қыш ыдыстар", text: "Қыш ыдыстар тағам сақтауға және күнделікті тұрмыста пайдалануға арналған. Олардың пішіні мен өрнегі археологиялық мерзімдеуге көмектеседі." },
+            { image: "a6.png", title: "Жәдігер нені баяндайды?", text: "Артефактінің материалы, жасалу тәсілі, әшекейі және табылған орны арқылы ежелгі адамдардың тұрмысы мен дүниетанымын зерттеуге болады." }
+        ]
+    },
+    {
+        name: "Қызықты дерек",
+        cover: "s4.jpg",
+        slides: [
+            { image: "k1.png", title: "Қорған дегеніміз не?", text: "Қорған — жерлеу орнының үстіне топырақ пен тастан үйілген төбе. Оның құрылысы мен ішіндегі заттар жерлеу рәсімі туралы дерек береді." },
+            { image: "k2.png", title: "Петроглифтер", text: "Петроглифтер — тас бетіне қашалып немесе ойылып салынған суреттер. Олар ежелгі адамдардың өмірі мен дүниетанымын бейнелейді." },
+            { image: "k3.png", title: "Сақтардың аң стилі", text: "Аң стилінде жануарлар жеке немесе бір-бірімен айқасқан күйде бейнеленеді. Бұл өнер Еуразия даласындағы көшпелі мәдениеттерге тән." },
+            { image: "k4.png", title: "Археологтер заттың жасын қалай анықтайды?", text: "Зерттеушілер табылған қабатты, заттың жасалу технологиясын, ұқсас жәдігерлерді және зертханалық талдау нәтижелерін салыстырады." },
+            { image: "k5.png", title: "Әрбір бөлшек маңызды", text: "Артефактінің қай жерден және қандай қабаттан табылғаны оның тарихын дұрыс түсіндіруге көмектеседі." },
+            { image: "k6.png", title: "Археология — дерек көзі", text: "Заттай деректер жазба дерек аз сақталған кезеңдердің тарихын зерттеуге мүмкіндік береді." }
+        ]
+    },
+    {
+        name: "Ескерткіштер",
+        cover: "s5.jpg",
+        slides: [
+            { image: "e1.png", title: "Боралдай қорғандары", text: "Боралдай сақ қорғандары Алматы қаласындағы маңызды археологиялық кешендердің бірі. Олар ерте темір дәуірінің жерлеу дәстүрін зерттеуге мүмкіндік береді." },
+{ image: "e2.png", title: "Есік қорғаны", text: "Есік қорғанынан табылған «Алтын адам» сақ мәдениетінің танымал археологиялық символына айналды." },
+{ image: "e3.png", title: "Бесшатыр қорымы", text: "Бесшатыр қорымы Іле өзенінің аңғарындағы Алтынемел өңірінде орналасқан. Мұнда ірі патша қорғандары белгілі." },
+{ image: "e4.png", title: "Берел қорымы", text: "Шығыс Қазақстандағы Берел қорымы ежелгі жерлеу дәстүрін зерттеуде құнды деректер береді. Кейбір органикалық материалдар ерекше табиғи жағдайдың арқасында сақталған." },
+{ image: "e5.png", title: "Таңбалы петроглифтері", text: "Таңбалыда қола дәуірінен кейінгі кезеңдерге дейінгі жартас суреттері сақталған. Олар ежелгі қоғамдардың дүниетанымын танытады." },
+{ image: "e6.png", title: "Беғазы-Дәндібай ескерткіштері", text: "Орталық Қазақстандағы бұл мәдениеттің ескерткіштері қола дәуірінің соңғы кезеңіндегі сәулет пен жерлеу дәстүрін көрсетеді." }
+        ]
+    },
+    {
+        name: "Археологтар",
+        cover: "s6.jpg",
+        slides: [
+    { image: "z1.png", title: "Археологтің жұмысы", text: "Археологтер тарихи ескерткіштерді зерттеп, қазба кезінде табылған заттардың орнын, қабатын және жағдайын мұқият тіркейді." },
+    { image: "z2.png", title: "Қазбаға дайындық", text: "Зерттеу басталмас бұрын мамандар ескерткіш аумағын картаға түсіріп, өлшемдер жүргізеді және қазба жоспарын дайындайды." },
+    { image: "z3.png", title: "Табылған затты тіркеу", text: "Артефакт табылған кезде оның орны белгіленіп, суретке түсіріледі және өлшемі жазылады. Бұл археологиялық контексті сақтайды." },
+    { image: "z4.png", title: "Зертханадағы жұмыс", text: "Қазбадан кейін жәдігерлер тазаланып, сипатталып, қажет болса зертханалық талдаудан өтеді. Кейбір материалдарға консервация қажет." },
+    { image: "z5.png", title: "Ғалымдар бірлесе зерттейді", text: "Археологияда антропологтер, геологтер, биологтер және химиктер бірге жұмыс істей алады. Әртүрлі ғылымдар өткенді жан-жақты түсіндіреді." },
+    { image: "z6.png", title: "Тарихи мұраны сақтау", text: "Археологтің міндеті тек жәдігерді табу емес. Ескерткішті қорғау, затты сақтау және ғылыми нәтижені қоғамға жеткізу де маңызды." }
+]
+    }
+];
+let activeStory = 0;
+let activeSlide = 0;
+
+function renderStoryCircles() {
+    const list = document.getElementById("storiesList");
+    if (!list) return;
+    list.innerHTML = stories.map((story, index) => `
+        <button class="story-item" type="button" onclick="openStory(${index})" aria-label="${story.name} стористерін ашу">
+            <div class="story-circle"><img src="${story.cover}" alt="${story.name}" loading="lazy"></div>
+            <span>${story.name}</span>
+        </button>
+    `).join("");
+}
+
+function openStory(index) {
+    if (!stories[index]) return;
+    activeStory = index;
+    activeSlide = 0;
+    renderStory();
+    const modal = document.getElementById("storyModal");
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
+
+function renderStory() {
+    const group = stories[activeStory];
+    if (!group || !group.slides[activeSlide]) return;
+    const item = group.slides[activeSlide];
+    const image = document.getElementById("storyViewerImage");
+    image.src = item.image;
+    image.alt = item.title;
+    document.getElementById("storyViewerName").textContent = group.name;
+    document.getElementById("storyViewerTitle").textContent = item.title;
+    document.getElementById("storyViewerText").textContent = item.text;
+    document.getElementById("storyProgress").innerHTML = group.slides.map((_, i) =>
+        `<span class="${i <= activeSlide ? "active" : ""}"></span>`
+    ).join("");
+}
+
+function changeStory(direction) {
+    const group = stories[activeStory];
+    activeSlide += direction;
+    if (activeSlide >= group.slides.length) {
+        activeStory = (activeStory + 1) % stories.length;
+        activeSlide = 0;
+    } else if (activeSlide < 0) {
+        if (activeStory === 0) {
+            activeStory = stories.length - 1;
+        } else {
+            activeStory--;
+        }
+        activeSlide = stories[activeStory].slides.length - 1;
+    }
+    renderStory();
+}
+
+function closeStory() {
+    const modal = document.getElementById("storyModal");
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+}
+
+function closeStoryOutside(event) {
+    if (event.target.id === "storyModal") closeStory();
+}
+
+// Телефонда оңға/солға сырғыту арқылы стористерді ауыстыру.
+let storyTouchStartX = 0;
+const storyViewer = document.querySelector(".story-viewer");
+if (storyViewer) {
+    storyViewer.addEventListener("touchstart", event => {
+        storyTouchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    storyViewer.addEventListener("touchend", event => {
+        const delta = event.changedTouches[0].clientX - storyTouchStartX;
+        if (Math.abs(delta) > 45) changeStory(delta < 0 ? 1 : -1);
+    }, { passive: true });
+}
+
+document.addEventListener("keydown", event => {
+    const modal = document.getElementById("storyModal");
+    if (!modal.classList.contains("show")) return;
+    if (event.key === "ArrowRight") changeStory(1);
+    if (event.key === "ArrowLeft") changeStory(-1);
+    if (event.key === "Escape") closeStory();
+});
+
+renderStoryCircles();
+
+/* DRAG TO SCROLL */
+
+const track = document.getElementById("newsTrack");
+
+const cards = document.querySelectorAll(".news-card");
+
+let isDragging = false;
+let startX = 0;
+let startScrollLeft = 0;
+let wasDragged = false;
+
+track.addEventListener("pointerdown", function(e) {
+
+    if (e.pointerType === "touch") return;
+
+    isDragging = true;
+    wasDragged = false;
+
+    startX = e.clientX;
+    startScrollLeft = track.scrollLeft;
+
+    track.classList.add("dragging");
+
+
+});
+
+track.addEventListener("pointermove", function(e) {
+
+    if (!isDragging) return;
+
+    const distance = e.clientX - startX;
+
+    if (Math.abs(distance) > 5) {
+        wasDragged = true;
+    }
+
+    if (wasDragged) {
+        track.scrollLeft = startScrollLeft - distance;
+    }
+
+});
+
+function stopDragging() {
+
+    if (!isDragging) return;
+
+    isDragging = false;
+
+    track.classList.remove("dragging");
+
+}
+
+track.addEventListener("pointerup", stopDragging);
+track.addEventListener("pointercancel", stopDragging);
+track.addEventListener("lostpointercapture", stopDragging);
+
+
+/* PREVENT OPENING NEWS WHILE DRAGGING */
+
+track.addEventListener("click", function(e) {
+
+    if (wasDragged) {
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        wasDragged = false;
+
+    }
+
+}, true);
+
+
+/* CAROUSEL PROGRESS */
+
+function updateCarousel() {
+
+    const maxScroll = track.scrollWidth - track.clientWidth;
+
+    const progress = maxScroll > 0
+        ? track.scrollLeft / maxScroll
+        : 0;
+
+    document.getElementById("progressBar").style.width =
+        (33 + progress * 67) + "%";
+
+    let active = 0;
+
+    cards.forEach((card, index) => {
+
+        if (card.offsetLeft - track.offsetLeft <= track.scrollLeft + 30) {
+            active = index;
+        }
+
+    });
+
+    active = Math.min(active, news.length - 1);
+
+    document.getElementById("counter").textContent =
+        "0" + (active + 1) + " / 0" + news.length;
+
+}
+
+track.addEventListener("scroll", updateCarousel);
+
+
+/* OPEN NEWS — сенімді ашу тәсілі */
+function openNews(index) {
+    const item = news[index];
+    const modal = document.getElementById("newsModal");
+
+    if (!item || !modal) {
+        console.error("Жаңалық немесе newsModal табылмады:", index);
+        return;
+    }
+
+    document.getElementById("modalCategory").textContent = item.category || "";
+    document.getElementById("modalTitle").textContent = item.title || "";
+    document.getElementById("modalText").textContent = item.text || "";
+    document.getElementById("modalDate").textContent = item.date || "";
+
+    const modalImage = document.getElementById("modalImage");
+    modalImage.src = item.image || "n1.jpg";
+    modalImage.alt = item.title || "Археологиялық жаңалық";
+
+    document.getElementById("modalSource").href = item.source || "#";
+
+    // CSS class-пен қатар inline display те беріледі.
+    modal.classList.add("show");
+    modal.style.display = "flex";
+    modal.style.visibility = "visible";
+    modal.style.opacity = "1";
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
+
+// HTML ішіндегі басқа шақырулар үшін функцияны қолжетімді ету.
+window.openNews = openNews;
+
+/* CLOSE NEWS */
+
+function closeNews() {
+    const modal = document.getElementById("newsModal");
+    if (modal) {
+        modal.classList.remove("show");
+        modal.style.display = "none";
+        modal.style.visibility = "hidden";
+        modal.style.opacity = "0";
+        modal.setAttribute("aria-hidden", "true");
+    }
+    document.body.style.overflow = "";
+}
+
+function closeOutside(event) {
+
+    if (event.target.id === "newsModal") {
+        closeNews();
+    }
+
+}
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeNews();
+    }
+
+});
+
+window.addEventListener("resize", updateCarousel);
+
+updateCarousel();
+// ОҚУ батырмалары openNews(index) функциясын тікелей шақырады.
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7FAFF">
+<title>ARCHEON — Бесшатыр 3D реконструкциясы</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+
+:root {
+  --white: #F7FAFF;
+  --ice: #E8F3FF;
+  --light: #DCEEFF;
+  --blue: #78B9E8;
+  --accent: #347DB8;
+  --primary: #28669D;
+  --navy: #153B60;
+  --text: #253B50;
+  --muted: #7891A8;
+  --line: #DCE8F3;
+  --shadow: 0 12px 35px rgba(21,59,96,.08);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; font-family: 'Manrope', sans-serif; background: var(--white); color: var(--text); }
+body { background: radial-gradient(circle at 50% 0%, #E8F3FF 0, #F7FAFF 48%, #fff 100%); }
+button, a { font: inherit; }
+.top {
+  min-height: 76px; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 12px clamp(18px, 4vw, 64px); border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,.94); position: relative; z-index: 5;
+}
+.brand { display: flex; align-items: center; gap: 11px; color: var(--navy); font-weight: 800; letter-spacing: .12em; text-decoration: none; }
+.brand-mark { width: 36px; height: 36px; border: 1px solid var(--blue); border-radius: 11px; display: grid; place-items: center; background: var(--ice); color: var(--primary); }
+.top-title { color: var(--muted); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; text-align: center; }
+.back { color: var(--primary); text-decoration: none; border: 1px solid var(--line); background: white; padding: 10px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; white-space: nowrap; transition: .2s; }
+.back:hover { background: var(--ice); border-color: var(--blue); transform: translateY(-1px); }
+.app { min-height: calc(100vh - 76px); display: grid; grid-template-columns: 250px minmax(0,1fr) 270px; }
+.left, .right { min-width: 0; background: rgba(255,255,255,.78); padding: 24px 18px; overflow: auto; }
+.left { border-right: 1px solid var(--line); }
+.right { border-left: 1px solid var(--line); }
+.label { font-size: 10px; letter-spacing: .15em; color: var(--accent); font-weight: 800; margin: 5px 0 11px; }
+h1 { color: var(--navy); font-size: 23px; font-weight: 800; margin: 0 0 8px; letter-spacing: -.6px; }
+.sub { font-size: 11px; color: var(--muted); line-height: 1.75; margin-bottom: 22px; }
+.divider { height: 1px; background: var(--line); margin: 20px 0; }
+.stage { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 10px; margin: 5px 0; background: white; border: 1px solid transparent; border-radius: 10px; color: var(--text); cursor: pointer; text-align: left; font-size: 12px; transition: .2s; }
+.stage:hover, .stage:focus-visible, .stage.active { background: var(--ice); border-color: #C5DFF3; color: var(--navy); }
+.num { width: 27px; height: 27px; flex: 0 0 27px; border: 1px solid #C5DFF3; border-radius: 8px; display: grid; place-items: center; font-size: 10px; color: var(--primary); background: #F7FBFF; }
+.viewer { position: relative; min-width: 0; min-height: 620px; height: calc(100vh - 76px); background: radial-gradient(circle at 50% 45%, rgba(120,185,232,.2), transparent 44%), linear-gradient(145deg,#F4F9FF,#E8F3FF); overflow: hidden; }
+.viewer-title { position: absolute; top: 22px; left: 12px; right: 12px; z-index: 2; text-align: center; pointer-events: none; }
+.viewer-title h2 { margin: 0 0 7px; font-size: 22px; font-weight: 800; color: var(--navy); }
+.viewer-title p { margin: 0; font-size: 11px; color: var(--muted); }
+.badge { display: inline-block; margin-top: 10px; padding: 6px 11px; border-radius: 999px; border: 1px solid #C5DFF3; color: var(--primary); background: rgba(255,255,255,.86); font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+model-viewer { width: 100%; height: 100%; min-height: 550px; background: transparent; --poster-color: transparent; outline: none; }
+.controls { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 3; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; justify-content: center; padding: 9px; border-radius: 12px; background: rgba(255,255,255,.94); border: 1px solid var(--line); box-shadow: var(--shadow); max-width: calc(100% - 24px); }
+.ctrl { min-width: 37px; height: 35px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--navy); cursor: pointer; transition: .2s; }
+.ctrl:hover { border-color: var(--blue); background: var(--ice); color: var(--primary); }
+.ctrl-text { padding: 0 6px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+.info { padding: 14px; margin-bottom: 13px; background: white; border: 1px solid var(--line); border-radius: 11px; box-shadow: 0 5px 18px rgba(21,59,96,.035); }
+.info h3 { margin: 0 0 9px; font-size: 13px; color: var(--navy); }
+.info p, .fact { color: var(--muted); font-size: 11px; line-height: 1.7; margin: 0; }
+.fact { padding: 9px 0; border-top: 1px solid #EDF3F8; }
+.fact b { color: var(--primary); }
+.arc { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; color: var(--navy); }
+.robot { width: 43px; height: 43px; border-radius: 11px; border: 1px solid #C5DFF3; display: grid; place-items: center; color: var(--primary); background: var(--ice); font-size: 19px; }
+.online { color: #4D9677; font-size: 9px; margin-top: 4px; font-weight: 700; }
+.tip { border: 1px solid #C5DFF3; border-radius: 11px; padding: 13px; background: #F5FAFF; }
+.tip strong { color: var(--primary); font-size: 10px; letter-spacing: .08em; }
+.tip p { color: var(--muted); font-size: 10px; line-height: 1.7; margin-bottom: 0; }
+.load-error { display: none; position: absolute; z-index: 4; top: 125px; left: 16px; right: 16px; margin: auto; max-width: 460px; padding: 13px; border: 1px solid #E8C6A4; background: #FFF8F0; color: #80552D; border-radius: 10px; font-size: 12px; line-height: 1.6; }
+@media(max-width:1100px) { .app { grid-template-columns: 225px minmax(0,1fr); } .right { display: none; } }
+@media(max-width:700px) {
+  .top { min-height: 64px; padding: 10px 14px; } .top-title { display: none; }
+  .app { display: flex; flex-direction: column; }
+  .viewer { order: 1; height: 66vh; min-height: 470px; }
+  .left { order: 2; border-right: 0; border-top: 1px solid var(--line); overflow: visible; padding: 22px 18px; }
+  .viewer-title h2 { font-size: 18px; } .viewer-title p { max-width: 300px; margin: auto; line-height: 1.6; }
+  model-viewer { min-height: 470px; } .controls { bottom: 12px; gap: 5px; } .ctrl { min-width: 33px; }
+  .ctrl-text { font-size: 9px; }
+}
+@media(max-width:420px) { .brand { font-size: 12px; letter-spacing: .08em; } .brand-mark { width: 31px; height: 31px; } .back { padding: 9px 10px; font-size: 11px; } }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="negizgi.html">← Басты бетке</a>
+  <a class="brand" href="negizgi.html"><span class="brand-mark">A</span><span>ARCHEON <span style="color:var(--muted);font-weight:400">3D</span></span></a>
+  <div class="top-title">360° · 3D реконструкция</div>
+</header>
+<main class="app">
+  <aside class="left">
+    <div class="label">ЗЕРТТЕУ НЫСАНЫ</div>
+    <h1>Патша қорғаны</h1>
+    <div class="sub">Іле өзені аңғары · Жетісу · Сақ дәуірі</div>
+    <div class="label">РЕКОНСТРУКЦИЯНЫ ТАҢДАУ</div>
+    <button class="stage active" id="besshatyrBtn" onclick="selectModel('besshatyr')"><span class="num">1</span><span>Патша қорғаны</span></button>
+    <button class="stage" id="tasmolaBtn" onclick="selectModel('tasmola')"><span class="num">2</span><span>Тасмола мәдениеті</span></button>
+    <div class="divider"></div>
+    <div class="label">КӨРІНІСТЕР</div>
+    <button class="stage" onclick="resetCamera()"><span class="num">1</span><span>Толық модель</span></button>
+    <button class="stage" onclick="focusCut()"><span class="num">2</span><span>Қима мен жерлеу камерасы</span></button>
+    <button class="stage" onclick="focusTop()"><span class="num">3</span><span>Жоғарыдан қарау</span></button>
+    <div class="divider"></div>
+    <div class="label">БАСҚАРУ</div>
+    <button class="stage" onclick="toggleAutoRotate()"><span class="num">↻</span><span>Автоматты айналдыру</span></button>
+    <button class="stage" onclick="toggleFullscreen()"><span class="num">⛶</span><span>Толық экран</span></button>
+    <p class="sub" style="margin-top:18px">Модельді тышқанмен сүйреп айналдыр. Дөңгелекпен жақындатып немесе алыстатуға болады.</p>
+  </aside>
+  <section class="viewer" id="viewer">
+    <div class="viewer-title">
+      <h2 id="viewerTitle">Үлкен Патша қорғаны</h2>
+      <p id="viewerDescription">Қорғанның жартылай қимасы және жерлеу камерасының оқу реконструкциясы</p>
+      <span class="badge">3D MODEL · ARCHEON</span>
+    </div>
+    <div class="load-error" id="loadError">3D модель жүктелмеді. <b id="fileName">bessssshatyr.glb</b> файлының осы жолда тұрғанын тексер.</div>
+    <model-viewer id="mainModel" src="besssshatyr.glb" alt="Патша қорғанының жартылай қималы 3D реконструкциясы" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" interaction-prompt="auto" auto-rotate-delay="3000" min-field-of-view="5deg" max-field-of-view="80deg" camera-orbit="35deg 65deg auto" field-of-view="35deg"></model-viewer>
+    <div class="controls">
+      <button class="ctrl" onclick="resetCamera()" title="Бастапқы көрініс">↻</button><span class="ctrl-text">360° АЙНАЛДЫРУ</span>
+      <button class="ctrl" onclick="zoomOut()" title="Кішірейту">−</button>
+      <button class="ctrl" onclick="zoomIn()" title="Үлкейту">+</button>
+      <button class="ctrl" onclick="toggleAutoRotate()" title="Автоматты айналдыру">⟳</button>
+      <button class="ctrl" onclick="toggleFullscreen()" title="Толық экран">⛶</button>
+    </div>
+  </section>
+  <aside class="right">
+    <div class="arc"><div class="robot">✦</div><div><b>ARCHEON</b><div class="online">● 3D ЗЕРТХАНА</div></div></div>
+    <div class="info"><h3>Нысан туралы</h3><p id="infoText">Бесшатыр — Жетісудағы Іле өзені аңғарында орналасқан сақ дәуірінің ірі қорымдарының бірі. Бұл бетте Үлкен Патша қорғанының оқу мақсатындағы жартылай қималы 3D реконструкциясы көрсетіледі.</p></div>
+    <div class="info"><h3>Модельде көрсетілген</h3><div id="featureList">
+      <div class="fact">▸ <b>Қорған үйіндісі</b> — топырақ пен тас қабаттарынан тұратын үйінді.</div>
+      <div class="fact">▸ <b>Тас жабыны</b> — қорғанның сыртқы бетіндегі тастар.</div>
+      <div class="fact">▸ <b>Жерлеу камерасы</b> — ағаштан жасалған ішкі құрылымның реконструкциясы.</div>
+      <div class="fact">▸ <b>Менгирлер</b> — қорым аумағындағы тас ескерткіштер.</div>
+    </div></div>
+    <div class="tip"><strong>ARCHEON · ЕСКЕРТПЕ</strong><p>Бұл — оқу мақсатындағы 3D реконструкция. Модельдің кейбір бөлшектері көрнекілік үшін жинақталып берілген; оларды археологиялық деректермен салыстыра қарастырған жөн.</p></div>
+  </aside>
+</main>
+<script>
+const model = document.getElementById('mainModel');
+const loadError = document.getElementById('loadError');
+const fileName = document.getElementById('fileName');
+const models = {
+  besshatyr: {
+    file: 'bessssshatyr.glb',
+    title: 'Үлкен Патша қорғаны',
+    description: 'Қорғанның жартылай қимасы және жерлеу камерасының оқу реконструкциясы',
+    alt: 'Патша қорғанының жартылай қималы 3D реконструкциясы',
+    info: 'Бесшатыр — Жетісудағы Іле өзені аңғарында орналасқан сақ дәуірінің ірі қорымдарының бірі. Бұл бетте Үлкен Патша қорғанының оқу мақсатындағы жартылай қималы 3D реконструкциясы көрсетіледі.',
+    features: [
+      '<b>Қорған үйіндісі</b> — топырақ пен тас қабаттарынан тұратын үйінді.',
+      '<b>Тас жабыны</b> — қорғанның сыртқы бетіндегі тастар.',
+      '<b>Жерлеу камерасы</b> — ағаштан жасалған ішкі құрылымның реконструкциясы.',
+      '<b>Менгирлер</b> — қорым аумағындағы тас ескерткіштер.'
+    ],
+    orbit: '35deg 65deg auto'
+  },
+  tasmola: {
+    file: 'murtty_obasy.glb',
+    title: 'Тасмола мәдениетінің мұртты обасы',
+    description: 'Тасмола мәдениетінің мұртты обаларына арналған оқу реконструкциясы',
+    alt: 'Тасмола мәдениетінің мұртты обасының 3D моделі',
+    info: 'Тасмола мәдениеті — Орталық Қазақстанды мекендеген ерте темір дәуірі тайпаларының археологиялық мәдениеті. Оның ерекше ескерткіштерінің бірі — мұртты обалар.',
+    features: [
+      '<b>Негізгі оба</b> — жерлеу құрылысының негізгі бөлігі.',
+      '<b>Кіші оба</b> — мұртты оба кешенінің қосымша бөлігі.',
+      '<b>Тас тізбектер</b> — шығысқа қарай созылған мұрт тәрізді құрылымдар.',
+      '<b>Сарыарқа даласы</b> — ескерткіш орналасқан табиғи орта.'
+    ],
+    orbit: '35deg 65deg auto'
+  }
+};
+let current = 'besshatyr';
+let fov = 35;
+model.addEventListener('error', () => { fileName.textContent = models[current].file; loadError.style.display = 'block'; });
+model.addEventListener('load', () => { loadError.style.display = 'none'; });
+function selectModel(type) {
+  current = type;
+  const d = models[type];
+  document.getElementById('viewerTitle').textContent = d.title;
+  document.getElementById('viewerDescription').textContent = d.description;
+  document.getElementById('infoText').textContent = d.info;
+  document.getElementById('featureList').innerHTML = d.features.map(x => '<div class="fact">▸ ' + x + '</div>').join('');
+  document.getElementById('besshatyrBtn').classList.toggle('active', type === 'besshatyr');
+  document.getElementById('tasmolaBtn').classList.toggle('active', type === 'tasmola');
+  fileName.textContent = d.file;
+  loadError.style.display = 'none';
+  model.alt = d.alt;
+  model.src = d.file;
+  resetCamera();
+}
+function resetCamera() {
+  fov = 35;
+  model.cameraOrbit = models[current].orbit;
+  model.fieldOfView = fov + 'deg';
+  model.jumpCameraToGoal();
+}
+function zoomIn() {
+  fov = Math.max(5, fov - 3);
+  model.fieldOfView = fov + 'deg';
+}
+function zoomOut() {
+  fov = Math.min(80, fov + 3);
+  model.fieldOfView = fov + 'deg';
+}
+function toggleAutoRotate() { model.autoRotate = !model.autoRotate; }
+function focusCut() {
+  model.cameraOrbit = current === 'besshatyr' ? '35deg 75deg auto' : '45deg 65deg auto';
+  model.fieldOfView = '24deg';
+  fov = 24;
+}
+function focusTop() {
+  model.cameraOrbit = '0deg 12deg auto';
+  model.fieldOfView = '38deg';
+  fov = 38;
+}
+async function toggleFullscreen() {
+  const viewer = document.getElementById('viewer');
+  try {
+    if (!document.fullscreenElement) await viewer.requestFullscreen();
+    else await document.exitFullscreen();
+  } catch (error) { console.warn('Толық экран режимі қолжетімсіз:', error); }
+}
+</script>
+</body>
+</html>

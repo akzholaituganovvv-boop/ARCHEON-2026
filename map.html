@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHEON — Интерактивті карта</title>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --white: #F7FAFF; --ice: #E8F3FF; --light: #DCEEFF;
+    --blue: #78B9E8; --accent: #347DB8; --primary: #28669D;
+    --navy: #153B60; --text: #253B50; --muted: #7891A8; --line: #DCE8F3;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; max-width: 100%; overflow-x: hidden; }
+body { font-family: 'Manrope', sans-serif; background: var(--white); color: var(--text); }
+.top-line { height: 3px; background: var(--accent); }
+.header { min-height: 76px; padding: 0 6%; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); }
+.logo { color: var(--navy); font-size: 23px; font-weight: 800; letter-spacing: 2px; }
+.logo span { color: var(--accent); }
+.back { display: inline-flex; align-items: center; justify-content: center; padding: 11px 17px; border-radius: 9px; background: var(--navy); color: white; text-decoration: none; font-weight: 700; font-size: 12px; transition: .25s; }
+.back:hover { background: var(--primary); transform: translateY(-2px); }
+.page { width: min(1400px, 88%); margin: 0 auto; padding: 48px 0 55px; }
+.title-row { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+.eyebrow { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 3px; margin-bottom: 12px; }
+h1 { color: var(--navy); font-size: clamp(34px, 4vw, 48px); line-height: 1.15; margin: 0; letter-spacing: -1.5px; font-weight: 800; }
+.subtitle { max-width: 720px; color: var(--muted); line-height: 1.8; margin-top: 13px; font-size: 13px; }
+.search { display: block; width: 100%; max-width: 440px; padding: 14px 17px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: white; color: var(--text); font-family: inherit; font-size: 13px; margin-bottom: 18px; transition: .2s; }
+.search::placeholder { color: #9AAFC1; }
+.search:focus { border-color: var(--blue); box-shadow: 0 0 0 3px #78B9E822; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 15px; }
+.filter { border: 1px solid var(--line); background: white; color: var(--primary); padding: 10px 17px; border-radius: 30px; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 10px; letter-spacing: .5px; transition: .2s; }
+.filter:hover, .filter.active { background: var(--navy); color: white; border-color: var(--navy); }
+.map-wrap { position: relative; width: 100%; height: 650px; border: 1px solid var(--line); border-radius: 17px; overflow: hidden; background: var(--ice); box-shadow: 0 12px 35px #153B6010; }
+#map { width: 100%; height: 100%; background: #E8F3FF; }
+.counter { position: absolute; z-index: 1000; top: 15px; right: 15px; background: white; color: var(--navy); border: 1px solid var(--line); padding: 11px 15px; border-radius: 9px; box-shadow: 0 3px 15px #153B6012; font-size: 11px; font-weight: 800; }
+.legend { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 18px; font-size: 11px; color: var(--muted); }
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 3px #78B9E822; }
+.stone-dot { background: #78B9E8; } .bronze-dot { background: #347DB8; } .iron-dot { background: #153B60; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: white; color: var(--text); }
+.leaflet-popup-content-wrapper { border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 8px 28px #153B6020; }
+.leaflet-popup-content { margin: 0; width: 290px !important; }
+.leaflet-popup-close-button { color: var(--primary) !important; }
+.popup { overflow: hidden; background: white; border-radius: 12px; }
+.popup img { width: 100%; height: 145px; object-fit: cover; display: block; background: var(--ice); }
+.popup-body { padding: 15px; }
+.popup-title { color: var(--navy); font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+.popup-row { margin: 7px 0; color: var(--text); font-size: 11px; line-height: 1.6; }
+.popup-row strong { color: var(--primary); }
+.popup-description { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.7; font-size: 11px; }
+.marker { width: 18px; height: 18px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px #153B6044; }
+.custom-marker { background: transparent; border: none; }
+.leaflet-control-zoom a { background: white !important; color: var(--navy) !important; border-color: var(--line) !important; }
+.leaflet-control-attribution { background: rgba(255,255,255,.9) !important; color: var(--muted) !important; }
+.leaflet-control-attribution a { color: var(--primary) !important; }
+footer { margin-top: 42px; padding: 25px 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; text-align: center; }
+@media (max-width: 800px) { .header { padding: 0 20px; } .page { width: auto; margin: 0; padding: 30px 20px 40px; } .title-row { display: block; } .map-wrap { height: 550px; } }
+@media (max-width: 500px) { .logo { font-size: 20px; letter-spacing: 1px; } .back { padding: 10px 12px; font-size: 11px; } .eyebrow { font-size: 9px; letter-spacing: 2px; } h1 { font-size: 30px; } .subtitle { font-size: 12px; } .map-wrap { height: 500px; border-radius: 10px; } .filter { padding: 9px 13px; font-size: 10px; } .counter { top: 10px; right: 10px; padding: 9px 11px; font-size: 11px; } .leaflet-popup-content { width: 250px !important; } }
+</style>
+</head>
+
+<body>
+
+<div class="top-line"></div>
+
+<header class="header">
+    <div class="logo">ARCHEON<span>.</span></div>
+    <a href="negizgi.html" class="back">← БАСТЫ БЕТКЕ</a>
+</header>
+
+<main class="page">
+
+    <div class="title-row">
+        <div>
+            <div class="eyebrow">01 / ARCHEON TOOLS</div>
+
+            <h1>Интерактивті карта.</h1>
+
+            <p class="subtitle">
+                Қазақстан аумағындағы тас, қола және темір дәуірлеріне
+                қатысты археологиялық ескерткіштер мен қоныстарды зертте.
+            </p>
+        </div>
+    </div>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="Ескерткішті іздеу..."
+    >
+
+    <div class="controls">
+
+        <button class="filter active" data-era="all">
+            БАРЛЫҒЫ
+        </button>
+
+        <button class="filter" data-era="stone">
+            ТАС ДӘУІРІ
+        </button>
+
+        <button class="filter" data-era="bronze">
+            ҚОЛА ДӘУІРІ
+        </button>
+
+        <button class="filter" data-era="iron">
+            ТЕМІР ДӘУІРІ
+        </button>
+
+    </div>
+
+    <div class="map-wrap">
+
+        <div class="counter" id="counter">
+            60 нысан
+        </div>
+
+        <div id="map"></div>
+
+    </div>
+
+    <div class="legend">
+
+        <div class="legend-item">
+            <span class="dot stone-dot"></span>
+            Тас дәуірі
+        </div>
+
+        <div class="legend-item">
+            <span class="dot bronze-dot"></span>
+            Қола дәуірі
+        </div>
+
+        <div class="legend-item">
+            <span class="dot iron-dot"></span>
+            Темір дәуірі
+        </div>
+
+    </div>
+
+    <footer>
+        © ARCHEON — Digital Archaeology
+    </footer>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+/* =====================================================
+   КАРТА
+===================================================== */
+
+const map = L.map("map").setView([48.0196, 66.9237], 5);
+
+/* Google Maps-қа ұқсас көше картасы */
+
+L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    {
+        attribution: "Tiles © Esri",
+        maxZoom: 18
+    }
+).addTo(map);
+
+
+/* =====================================================
+   60 АРХЕОЛОГИЯЛЫҚ НЫСАН
+===================================================== */
+
+const sites = [
+
+/* =========================
+   ТАС ДӘУІРІ — 20
+========================= */
+
+{
+    name:"Бөріқазған",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Жамбыл облысы",
+    type:"Тұрақ",
+    description:"Ежелгі тас құралдары табылған палеолит дәуірінің маңызды археологиялық тұрағы.",
+    lat:43.15,
+    lng:71.20,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVzjCG1ueHJd9HqRnnqYZcQajrtvJhoq3IAGQLgEnU7g&s"
+},
+
+{
+    name:"Тәңірқазған",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Жамбыл облысы",
+    type:"Тұрақ",
+    description:"Палеолит кезеңіне жататын тас құралдары кездесетін археологиялық ескерткіш.",
+    lat:43.25,
+    lng:71.35,
+    image:"data:image/jpeg;base64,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"
+},
+
+{
+    name:"Шабақты",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Қаратау өңірі",
+    type:"Тұрақ",
+    description:"Қаратау жотасындағы ежелгі адамдардың тұрақтарының бірі.",
+    lat:43.30,
+    lng:70.95,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP3VOAJmyZcAdrc2SvEfAO5HhabQJSlQMj7V6fKsz_kA&s"
+},
+
+{
+    name:"Арыстанды",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Түркістан облысы",
+    type:"Тұрақ",
+    description:"Палеолит дәуіріне жататын археологиялық тұрақ.",
+    lat:43.40,
+    lng:68.95,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP3ePI5ZWk_q6cgjIfP0djperfmqrj2YOzELULX8cKWA&s=10"
+},
+
+{
+    name:"Майбұлақ",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Алматы облысы",
+    type:"Тұрақ",
+    description:"Қазақстандағы кейінгі палеолит кезеңін зерттеуде маңызды ескерткіш.",
+    lat:43.35,
+    lng:76.75,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY6ba_mmonuJvVh0Z1i6Az8ATRH75p-UGoTaqdPNVcjQ&s=10"
+},
+
+{
+    name:"Қаратау тұрақтары",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Жамбыл облысы",
+    type:"Археологиялық кешен",
+    description:"Қаратау аймағында тас дәуіріне жататын көптеген тұрақтар орналасқан.",
+    lat:43.55,
+    lng:70.90,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1ZPQ_qFd1IFfmA7jchObSZ7fA-uLpYVPQefPmZqSbHg&s=10"
+},
+
+{
+    name:"Қызылтау",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Орталық Қазақстан",
+    type:"Тұрақ",
+    description:"Ежелгі тас құралдары табылған археологиялық орын.",
+    lat:48.10,
+    lng:72.30,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5MsFxcAYEV2r_YU1OX3m0O4cV_14azgNcxfVPktWhrw&s=10"
+},
+
+{
+    name:"Батпақ",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Орталық Қазақстан",
+    type:"Тұрақ",
+    description:"Палеолит дәуірінің белгілі археологиялық ескерткіштерінің бірі.",
+    lat:48.35,
+    lng:73.20,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr1EZra1EBGXbLnzbtb8n6qQxA_1ETIc5LOarg9LdVPg&s=10"
+},
+
+{
+    name:"Семізбұғы",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Қарағанды облысы",
+    type:"Тұрақ",
+    description:"Тас құралдары мен өндіріс іздері зерттелген ежелгі тұрақ.",
+    lat:48.75,
+    lng:72.90,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQur0iTyMBxzlJyR8jmobF3-c-kH7W_hgrOquZpq5maA&s=10"
+},
+
+{
+    name:"Мұзбел",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Орталық Қазақстан",
+    type:"Тұрақ",
+    description:"Тас дәуірінің археологиялық материалдары кездесетін орын.",
+    lat:48.55,
+    lng:71.85,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIHSuUHHTafbDxGEAbMXFOPqSsLLI7-NT-E5vT6IMkEw&s=10"
+},
+
+{
+    name:"Шульбинка",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Шығыс Қазақстан",
+    type:"Тұрақ",
+    description:"Ертіс өңіріндегі тас дәуіріне қатысты археологиялық ескерткіш.",
+    lat:50.10,
+    lng:82.60,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsdAl1FfU8Fe2qx0xe_Ih1-7Rh19CJy64T4oJi3hCAgw&s=10"
+},
+
+{
+    name:"Қарабас",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Қарағанды облысы",
+    type:"Тұрақ",
+    description:"Ежелгі адамның шаруашылығы мен тас индустриясын зерттеуге мүмкіндік береді.",
+    lat:49.70,
+    lng:73.10,
+    image:"tas.png"
+},
+
+{
+    name:"Ушбұлақ",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Жетісу",
+    type:"Тұрақ",
+    description:"Тас дәуірінің археологиялық материалдары зерттелген ескерткіш.",
+    lat:44.20,
+    lng:78.50,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKxavt5OEYINxFJfHxjDcOXe3VQieQ7BvSMLM_gAY8Uw&s=10"
+},
+
+{
+    name:"Ақтоғай",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Қарағанды облысы",
+    type:"Тұрақ",
+    description:"Ежелгі тас құралдары кездесетін археологиялық орын.",
+    lat:47.95,
+    lng:75.10,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJ9XQhqFtW2Msi7WtxabOXnGxBX0tKKenNTeU3sgwddA&s=10"
+},
+
+{
+    name:"Құдайкөл",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Солтүстік Қазақстан",
+    type:"Тұрақ",
+    description:"Солтүстік Қазақстан аумағындағы тас дәуірі ескерткіштерінің бірі.",
+    lat:53.10,
+    lng:69.50,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA5wRKhTUOWylufrTOC8Vf9ltue5JFJ2Y63THFAyI79w&s=10"
+},
+
+{
+    name:"Явленка",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Солтүстік Қазақстан",
+    type:"Тұрақ",
+    description:"Ежелгі тас құралдары табылған археологиялық орын.",
+    lat:54.35,
+    lng:68.40,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEuP8psePoHJsQOspOdway5ta_vKvR6zLDAKazxF4Yw&s=10"
+},
+
+{
+    name:"Қарағанды-15",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Қарағанды облысы",
+    type:"Тұрақ",
+    description:"Орталық Қазақстандағы тас дәуіріне қатысты археологиялық нысан.",
+    lat:49.85,
+    lng:73.10,
+    image:"tas.png"
+},
+
+{
+    name:"Шақпақата",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Маңғыстау",
+    type:"Тұрақ",
+    description:"Маңғыстау аумағындағы ежелгі тас индустриясына қатысты ескерткіш.",
+    lat:44.40,
+    lng:51.20,
+    image:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk8BDg4OExETJhUVJk81LTVPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT//AABEIAKQA9gMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAAABAIDBQEGB//EADwQAAIBAwIEAwYEBQMDBQAAAAECAwAEERIhBTFBURMiYRQycYGRoQZCscEVI1LR8DPh8SQ1cjRiY4Kj/8QAGQEBAQEBAQEAAAAAAAAAAAAAAAECBAMF/8QAIREBAQEBAAEEAwEBAAAAAAAAAAERAhMDIUFRBBIyMRT/2gAMAwEAAhEDEQA/AHQKkBQBUgK7XK6BUgK4KkBQAqVcAqVACu0UUHa5Xa5QdorldoCiiigKKKKArldrlAUUUUQUGig0VyuV2g0ETUTUjXMUEDUTUzUSKCBFQIqw1A1BWRRUiKKC4CpgVwVIUHQK6BQKligAK7QKKAortFUFFFFAUUUUBRRRQFFFFAUUUUBUJpVhiMj+6OdTpXiX/b5N+x5ZrPVyWxrmbcQPEbcSBCsmW5YWpC+g2OJBnutYsbrrVnBVtgDliBTUmdB/vmuTz9ujw8nX4hGNghI6bgCqU4m5tzIYAD0CvSBfXG2s6znBLAc67F545A5Y/mGMHbHepfW7Weny9P7N5VOdiBnblmumzO+HG3pTkcWMbkggEDOw2qYLeKQ0ejqD0IrF9bv7Xxcs1rRxyIPp1qlreQPpwM9s1pwXAnaRlUgA4Hryqxipw2BnPatT8jtm+jyxZIHRNbAae9UmtTiMqeGIfz5DbDpvWaRXT6Xd7m1498zm4rIoqRor1YXAVIetZrXt+EDJw6TngB9Kg9u+1XRScRkciSC1TygjzEjOBtmvDz8vXxdHRUgKQX+JRkmWC3LA8/HOPoBTVsJ5IB480SSjckDUCD0+Ip/0cnhq2u1H2W6Mg/6oeE2x0oupfUHP7VIwTRWjYdJ5kXylxp1npnHL5Un5HJ4aKKE/0tUxjjI54bK57Zrq4fOGXbc+bpW56nNYvHUcrtd07Z2+td0N/Sa1+0+0/Wo0VzUNWnIDV3Iq7Eyiiu1z41QUUUUBXK713I35UHyjJ23xUtkJLXKXvwzWbhWKk43FdN9ZgZ9qiA9WqF9PGeHvJG6yDAPkYHO9Z7svNa5lnUZa2iHGtnY7HO2xpfjVwbVEkeSQhifdpmOUmTGGAI+m1IfiT/t0bDOfExpI57V8/wCXZ8Iq6sFZWyrYbKnnttVikhWIJyeeedL8MhMnDbcqpb+Xg+natKKzUxhmY774rVR7hfKoXOcKN8elS5nfHLr0qQ5ZI3xUSP5bjupH2rCk7G/4dczywWc0bOhOpRtnuR3qXjaLiRZyByA2ry34StfB4qjMPNpffPpXsJIUd1dhup+tBn8QtUTNwpfUTgg8jWeRWvxP/wBL/wDcVkmu38f+HN639IUV00V7PJm8O/EtldKV0TRBBgeKNj33Fadvd2RfNtPGSw/JgE+teZFh+IIrQWcCwaAunEciEkfHbvRwr8P38U8bX5S0iVgy5cFyewANcDsey8xBPuhvdJ6+tLvOqOQWVtX/ALgK7cqosHjimSNsFMyksFJHx3514644Q9ta+I06SpuMoSSKivVNxG1RgTPGTJge/kEj/mmbdlVcIdQHLzBtq8JFYeLKEieTU35QMn6Vr2nAE065eI4G2VQDY9jvzoNbinsE1k0HFZHmUNnZhqz2AXGKoTinDBGDb2zjBAHk82VGACc5qVrwzh0UP+mJgSSHLkZPyOKklnw9oi6rHCBkZ1kAntz75qBCfjgeJtFhCRp0uzudQHy6b96rP4gm0hDDHGQuFKkmnJYeCqpjmliEePMqud/pSwn4CckaFZfKrSRE/QjNPcWx8ZvJvDaG2hD5HNs52x2qY4lxWPEp8Exk7+Tr250xHHbqH8NYmIAYgDp3rrTxkoNajy7DR5f02509w5BeXMtysckK+E0eosDgqe2N/wBasku4YlLSRy8xk6c/PnSUN3D5WkLFRkEjv+v2qs3cEyxrHIG6Zz0+fStTq/bOT6aEkyRqRG6k41AzRsBz5eXmf83pW8ubr+YLYxY0n3AcqfiRS08sxVQsC6wmtXEmxx2/3pSDiTwRGOeCMbb4bBX9sUvV+1/WfSMy8aciWOXzLgM+sA4zmmFl446kXN7CgG4aJVz+lD8QgSJJoJI28TAYKd9/7fKpw3yGR1MVwkbjy6oxz7ZqaYzuL2NypNxccRDqwXDeHqYD4DFV8L4EnjidOKI4GcsseV/WmbriMhTyjJ3xqxg9hilre8a3lYrblYnXSYwdIHqMVdMbsHD3SPzXSyEb7REfvULngsV+kccl08apJrIWPc9OppWxv5vGBMKLGiHYZznt8Kp4nxG6up0isl8kcisXTKknsc7YqDSi4GLaEpBfHSowP5GXO+3Jt/pTFvwrykveOMN1jCZ68sn9ayxxG0gvFS4nMc7sAoizLgbczjY1pIum4cu0ZXOy8iB3pi61z7S8glBgVCu0nj5I9MAfvVc9/wAQjXC2NswzjIutznrjFZd3be0lyjEKR5QufKOp2rIme6tHEUfiyKuHQzkhdueBz7VnF16Cwgjs5xMrjWFxhmBC5GOQFWtxlxOo8azaJjpyEkVgc9jXj7ri/EGJCosO2GKjVn1GazsyvIXkkZmY75Jq5EfQrziNuYdE0g94bqOX1PKsw31tgHUwB+B/fevKSRIMEiqtJDalJ7Vvnu8+0ZvEv+vUTcXsogS7OgzgFk50V5Ypq57/ABorXm6Txcm7S/4hCnhwXTKTyVlBycevKm40F3fmOd2MmkyeIdyeWduX/FZpDHScHI9adSRopkuIVxIF6jbBrz1s68IicqDI4Zhq1N0z6Vopwrhyw6iWcOc+Ztl26detY1nxWaUsTbwEDYsFPMVbJeyMurXKx94KFwDtyzUVqTJYxwyIjb4xmJcnPLnXnDe3dsBDG0JSNtj4Yx/vVkd3cC3M3hhctk4yR8KXKFjkg5JyfWnuuGBd3UulNTIoAwsew2qmeLGoyOxJOTk07aQnBfsNq5NAhcsWHzqIyvCZm6kepoEB/pp/2dehqsROXwoJ+AzVC8aSL7hZV5eU1eIpGwWdzjkCabt7SVhlIiehPLHWmI4FOQ1xbgjn58kUGVHbYvYggYh9iBvitCHhUk0nljZwP6Ry+JpmOWxsp/GWVpZEA06dx9v0qH8fmlvFUKwt8geddPzxTYnuYt+AnTC1xdIBg9277Yq6PhNsSFjklaRhhgqYUnrgmq34lBDLoOtypzqQ5DD49KFvHuZTGDGIQQdYcgkg8hy+dFWjhE8SBrEYAB1LsSDn15j4UvLw65Mn8+OaVue/mA/YVr2URt9L2croDnyEl4zn9PrV73bKMyMmBzIQ4FQed/h8qzaBbuSwBGlc/eroeHQgh7uXQuNl0nJ+dWcS4pNBdIEChW5kKcgDrn40jDfPxC5Be3xpOzk4U/Ad61iJSvbWzzGGbUkWQDjGD/T6mkeIRC9jhELh2Y6nCg8ySAPXp8OtM8R4UkkI8FhEzOWw2Sv2pd7GSxtUulKhtWNQzhumCKaEEjWKVHO2gg4zjcdK3YOIRXZMgyrAfmGMHJ29a80C7EkHIzgHHWnuHNImpZMLG7ZGRtnqasK9Jb3AIDKzNtnc4wO1cu5AdMkxk1HAA1A6cnngiuWo8NUDRgxudgDg9KYuI1kkW3eJHDdSM7Vm2LIUc2sjODBAdPMhv7UrNBwhCfHnSDrgyjHyzWVeW6w30saAIFbThe1VzSezI0bxK5I2Ljdfh9KupjYfhlu66oLsFfTDj6jnUYuGqIziRHOeqnek5ONlYI44GQMFHLy4+VW2nGXlyJZ4YNCnIdCdR+RouJPwksdUcsIz3JH7UUrL+IpI8OGtpNRI2DZGO46UVBUEdfe+5q6MMVCrg4OVwTn9Krd07AD6VNGA3Qj03oGrWK69vU2luZFK5YA43+da3EOHTSWY0RDOM6WYjGwrPsb1baTVgsVDEANjnzrQl4lw+aeK3kS4IYACTSeZqUJW1lcG0EE9igZdwRJvii54XPEitHbsA/UZYD49q3o7K0tbdJdeIR+ZjsvoaqlmttXiOzNhTgDyhR3qTaayfDWKJY2PmAxgdasThl4+CLOUAjILbbfOo3fEorGGO4t4WmeVikRRs4I9enwqqLjF214lvewRwmVRowdZG/XHLrWsTVj8LlQEsU15xoB1H49qjJZTya2jVQY8FI1bGruadgvnmmnh8MgqQVBHvDrt6GmkIOlkXSy8io5far8DzCyor+ZWd8YLNuTTSwvdxARW7sQQRheVenju0C65LVGffLJCAen35VP+Ja3QCJtI6Y39OlZxdeOuBPA/hNEyEflbY1QwkwWxsO1e3ubtLiMrNZ+ISPz4z8jzrNe4sLFRJLHDEARgsdR35dDVw15+1sJbqXwreEseZx0HrXqLDg7RorygRKvIZwarg4wtxAxtXi8MbHwV5H1A5fOoy3R8wZ3ZsZwz9fQVf1TTd5crHAIoJQceXvSeWnLCPQNQyx1YJOOdWRpkRa9RWQ7YXVpHeowLonAU7NvqC4OmpQnNwx5VHjZ0HmwY7/KutGIbgspCopJIPICn7ptMQIJHmwN+leW4+0w4iYnlbw8B1XkBn9am6uY3ZJIZbcXAkAiVQxI5DasPiXETdWqYQLGjnQvM/E/SkIzJHqRZGRHOGAOx+IqUgAt0UjGN6sLELZJ55UghRAXPvNyXPU1q2sJtro+MoZRnzc98Yz9qX4VOsGnxGKBwTq/TNakULyCeUvowuemCBvV6vxEkasEcLOhUHdQ3/jtjPrWfdXb8OB9obU2NKnkHGfscdKypb+4lKNA724VApVWx9xXPaLxlwLqYjGMMc/rWMa1XxG4ikuI5Qyhmx4inYqR/t6/Sl5n1nOoelSMEhcFjsO9W6SoOSNx13rUQhKmckY35n/PnUQqjIddRzTjazyBAB74rmglwdsjrVChiJ91RiinTGw5UVUdKqGzqxt2G1GAMjUuOuMADtWrNwySHHiQhiVzhF1fttV9hwu3kmK3cQT+lCNz8fSoMW3RnfQMSj+lBqP2rQt+G3NwUUq8YG2uQ40/DrW0J5kiEdnZGBQp87ADp0A3rztxxDixkYSXWhceXQAufpUDXF+PKbP8Ah8MeoEBZZXG7d8D96wvHfwo0ilYKeShsD12rkySkAxnDHYBR1omU27OmSrA7+nXFaxF1vez2yukEhAcAMreYHHXepQXL2/EYbiRfF82cHb6dsUmpIbOrf0AqeTpwOXao00zdCSYMH0SA5DaiPv1pleK3luzGWNJ0yMkHBPr/AJ2rEw/Qf2rolmXyg+X4bVDI9MON2IRQ4uIwWALeHkAfKoXPFzbLrjVZow4USRoSm4yMt9NqxLZhjDtpXPMEfQ1M3EkMdzbLNIySqBgN5TuOnemmNgcbATU5wSN1B5/CkpOKQyTGJrHEQPmL77eg70ulm7xHICYXkTXEsmKgvIOXf961qYbt7qwsLye3tICIlwU09cjc70w15ZltXtIYKwBxvS8dgrKZJjlsYHLamLX8PXE0qyAFVGMGROfy60MbPjRTIrRHUmSSRzxRb4e48mG0DBPy/wA2qm14ZxIO8S2sKKCfMp0hsjoOtNz2PEbeBHBiMUbDKKeaZ3zmsWVpVfwgQxuo8pOCRvWB+KkUXKSAAMbRW36c69NfXEb8PyjRujL5POAM9s+nKvN/iZkm4ZBcqie058KUJJqwoUkZ779anMw6vs8fZzObpdTsQ58wO+f7V6G4UrDEw04KYyTWNwi2jklkd9eqMArjb0ravEMtiwLDAxsByr06Z5L2pInUlk05wRnPOvWXISH8OpLyxEQAOudq8JCwjKuo3Qg474r2f4gldPwrY/0zFEI+Rb9qi6wI30qVwMH1qwOnTH1pBW9KsD1nA2ZUA5Z77VWZVPIfUVTrIHKuwJLPdxxQoWkkOlVHU0Fgfsv71NScZwBmiWL2Rwtz/q75RenxqEk0ZnIfcgcs42rWJqZy35loqIlgGB4bkY5680VUeiNje3EnsxhlCKPEWIOEXP6k0hJxC5gvjA1vCmg4dOZBxz3rY4s0UjiU8MiJxvNq0MPpXZbeR5I1guo5YthoeAHIHdjk8qzFUfxe6ECXFvBIJC2AJFIUfDvWTLdXsssj+JGGb3vKNv3r1sE12l5jwUSOTA8RG3z23o4jYm8jIluQjbYcR5PzqK8QkN7NN/Kcu52wgyfrXLrhV5b/AMy4hfzH3m3ya334OZ5YbaS6kmgYsZGDYBxywO/OmY+ES3PDruAxQhmIbKZUuw5fPb71YleJMbD8oX1oAYHpT7Wq6mLM/wA98GoNaAHacD0POtIWAcnGag+UXLNgA86dNuqnaYNtnYUneIrnTGSw9dqLqrxMg+danHh5I1RwMNuB1qKxYA90H1qcEZN1FjAGscuu+P3phr08VozXcKal8NlYOARkHB0/tTwsxgt4CFuhDjG3Or4rQsYtSrlcEHPpimEgkKrgjK7ebOfrQ1VCkbAZgjBH5hjb6U8uCqFZGGRupaq47fLgsFJwDhSQT3I9ac0xIVSWVVwSQxYDNU1ZApDklhg4GQ1MqnnG+QT35ikFntIFdI5EeQbqhPM/Go/xKVSG9njwv/yihr5vZ3V2zWui8n0ySp5PFOk5YbY9a9Vxq0NvFKsTI1uWICGMZHbfG+KUtfw5b2zW7JPK3s7Iy+ZN9JB/ata/R75k1hlCnVpSRTnbFZv+mx5Xw9IONsgHlUJyDbyAk1uvwqNiCDMuBjBZTVb8EjkAy02MdNPL60NeT9mOknf3eWK9b+IYGk/DHC40Huyg/wD5tXBweGIAN47LvldS7/et+0ZpoEgFu4WNdiSp9KqPna2sjYKqp1Hy+tWG2kAycD5V9De3WNS5VE65KLkVj3vDrKcvdO10iP5hGkIwR2HWoPJ+AxGzjapRQeJKqqWZ8ahpNbMUKzfzFhhQLuIpNywHQ0zcmWSMCztFUFw7SwjBJAOQQaKyJrNliExOZZmwCTli2OW9ZN0Z4iGkTOryqAuc/CvSPJcPcowtH1webQzbjbB29f7VqRWEd3NBNcQCURksMOCM42264qypY8bHwy6uowwtXx0OSv6UV7tra5hz4VlE4z5SZSu3wrtUV2i3iyML2SKXBwPBBT9TvTRRSWbfU3UdSetRULrC4OcZ9Sa6RqkKCQxvpBGkDbb1rA6i/wA9A4JAOrORs3pUpUZ9RVypC4PLNX+zK1uNQZGOMsmxFQUashySeQ23x60wIxW95bymb2pnjZMvEznQrd1wOoFOQKRoeMnBG/m5VMFEVE3B5gfCk7VOHxzyRDGYz5kdizD136fag5f8Fi4hE5IhSZXbRIi4z/59683Pwe7ilMTWkmrPRcg/OvRvxSGGRltkUNnGFXl/m1WTveOmiMxxOcEkg8uvwPwqq8r/AAW5SQQyLbLIdgCQcfHtUjwmwiT/AKuYvIT7kQxjffnyrYa5hUmOS4AZMbtjc7jnj19d6x3PC4brwxCZ0U6g3imTJ7NnnQxTHHwpbgILFnJOkB5Tkn5fCtKz4ZZxn2mWwt0I3Qup8pqq2USFvZrS0gGM5a1jB+OcZqhj4MhaScF154Gx+m1RW1NxeCKH3oWYdYjuR8CNqXPGridMQW7BdO75G5+OKQhMcszGG1MsxXcsT+9WYaVxC7Ertq8PChf83qo5ccSu5QsMdwykbeUkavpzpuO8nOiKeVbhzy1DVjp1FNiNLaHXBF5QNsEsSe/xpOK1hinE926mTAYITuT05bmg0VhnMaiRjHt7gO3y2pea3uY1CtcBQTnU/Kgz+OWmWQDJIVBtgfrVc8PERCEZoPeJXbWQB13oiYt7lZGXdti2SSMVGBxKxXEisvQbfc1Qk17b3TG5ulcAEqpOdVX2l7cSsGnihaEnyjV5j2HKkKYa1EgAMk8btvmTdcfKlZI2hgQpNJIXJVdC5B71O/4pL7MGssumd/LllPP6Uil9xFJB4pjVDucrhjVMMFXwjvccxnToOT0qcDwyziOacroOfeKnIHPFU28sl9cq0QjQw5yX+W3/ADVDNFNIYCvgBdsDcE89vmaim72dIkxaSyKyHA/nE9PtSP8AFJ4oZEdISCowXGfMMnOKTa10jMikMDjWw05x6f7UzawpLAzLcINPNSP3qKRRru9Uf9RGFY7soCY+OKHmaxGVuZmJ21KxVftzpmSNZpfDZiyv1UEHPffnS88UttMoaY5HfGK0LIeN3ci5kZZhsA0kYI7dakOJ8RWXDzqiA6gigAfamuE3FmZ2e7iGTsHYZHr5as4hLYBi7oJMPkKNv0qIlbcUeZ29p4gpQDAixjSe9FZt3cQNIJJIvCBXCMvnYj1yaKC9L6UviIuh21E/mIPM06zKkae2X8lxMJMroCR439BmlIbG/uVLxxJCiEBhIChPw2qUVjADL7XdqjrjQsLqx9c6lNZkVqDjtukLxlZTjOzSltWehzVMnELp5liht3jctoQlCOe25pW1ePw1htbaOfws+d4EYk5yCT8/tVk7TTr7VczCN2bIUbfU/wBhVD6G7Qlry6t0VcFRgsSfTtUbueB7iR0AlwMkqz509zSC3USy5nZrgncppOPhvufrXbk2yKJYwyBl2QbED/M0DHt02jTbTDTJkaTFFjGfRaoceKmbl2330w4Q/pnFULcNENKlEB5t/Vnl8Kou7ia4lRQjAgHLBdOd+XrQaBS1gRtMTRHOfEkIZyPnmk5LlG1MjKm2M4yT8On70Qo08fJ1C+82NWanbFI3JFlHIinCs5Jye9BGIzlPK0Krjm7b0zbJbMHZkZZR+cvlSfQY7cqsNvbSReI8CCQknwonwfmavtkRtAjTRp3ZGZSPlkc/XeqlJ3E4htzbwu0WSdRfJeT+1PfwaykgjDxzDKefRKVLnHpUnuIPEVvBMkg5ENgKTt/hqEdzJLcgOhbdTlX2Qj9elBbKY7dQjPogUeXL7qehztj70jL/ADpvDh0EsMqyuGJG3Omb+KCRDKuSE2IDAD57ZrNd5CgATTFqB1ORkH0oNKR4rOUw20ao7EBgmMknf/N6Unnd5PEaF3KsVIVAx7YB/eqY5xLdJBq8QMDpJzkbc9WPlV72pLmYOrB/d1lsZ64xgbdKaIwXRt7dpDGWI2CaQ5H0/SqNMkx8Z2ZGPuvKcMo6EDlmr7mdWkRIVCOMBVjcec/MfrUEYTTMZISrDJGd1x1HL70VVJJdQ/y2WWbzEhwfe+dVyxa0X2mQxkn3AdTH71BjpkZZUZouQ07D446VZ4vs+pobaJWcAIScsR8aCuC1kRHSOG7lSR9w+FA+PI1Y8LKV8QwxtHuC0m49duWKYjkljt2Mt1G8jHkPOFXoD2NRs1tDf3A4jBFMrxDTqGlF7jG5J5b0HDayyA3N1LHGpXyksST6/wCfapWsEdxbtolhnCKT/K95cdMdqq4lMHlCWj/ylTBRNwPhnftSsE8lkNccenWoJ2w2N+fTnUDEsVxEniskyuDnGvACj0x39aSEj3D+JLAMEHuPnVsz3mg3O5jc7HIwO5O+athublbVmureR487EAAjPXf0qhNlj9xhMcnHk71C7iYKymURxBseX3u9P27RxrJMk8YZlwqsOWevx2A2qiKeBmHtLqQPfRjnNBli0JJKSOU6Exk5or0/8RtrdQkNtDIvRnfC/ADFdomF4hLcSMZLmfG+wfblS7wxxSoyLjUqsRnbJGaKKhDVvcNcW6llRcLyUYGwqt/PeKp5ADGKKKKqHmmccsHbFXQRhkZmZj5sYztRRUVNpTHqCquPUZ6VOHzRFzuyjXnuc9a7RREZbyZ5HyQARyGw5Cr7WFbpo1YtGu+ybUUVRy5gW3J8MnZSd+uKikhSwMgA1O2CfkaKKCNq3tFzbrIBgE7AnfY1Gc6VlePyMjBRp7UUUDH+kniIT4k0eXYnOcenL7UrJIsVrHMsMfiSaWY7/wBJPeuUUHLJjJAQ3x2261dfzvbMkMWAi4C53xk9KKKC8pG1tLP4SCRW0hgN8AUiLiVZ5PMThwu/bFcooNC1meVWLkZA0ZAxyGM/HakYV1PLlidEPiDlzooqkIpcSvATkKWZh5RjFMRxpJlZEVs483X60UVBUYo4NJiXSSSc5NLLdTPJmRte/JuVFFBe0rK4I/NgYpuzuXdblpQkhiPlLjPbn3xmiiqMu5VUWSVQA2QOQ6mo8OSO6vxbzRIUKljtvkUUUEmt4sqQmNQzjJxRRRVH/9k="
+},
+
+{
+    name:"Қосқорған",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Түркістан облысы",
+    type:"Тұрақ",
+    description:"Қазақстанның оңтүстігіндегі палеолит ескерткіштерінің бірі.",
+    lat:42.95,
+    lng:68.20,
+    image:"tas.png"
+},
+
+{
+    name:"Ақсу-Аюлы",
+    era:"stone",
+    eraName:"Тас дәуірі",
+    region:"Орталық Қазақстан",
+    type:"Археологиялық орын",
+    description:"Орталық Қазақстандағы ежелгі дәуір материалдары зерттелген аймақ.",
+    lat:48.95,
+    lng:75.00,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6yYHKtDK83Spq0Tx4GoCX264j1XETrCqD00NRnOEyhA&s=10"
+},
+
+
+/* =========================
+   ҚОЛА ДӘУІРІ — 20
+========================= */
+
+{
+    name:"Беғазы",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Қарағанды облысы",
+    type:"Қорым",
+    description:"Беғазы-Дәндібай мәдениетінің аса маңызды ескерткіштерінің бірі.",
+    lat:48.35,
+    lng:75.45,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLcalMMbaXQkmBXaG9vf5_yyEU7RZSi2GXi6vym2aNAg&s=10"
+},
+
+{
+    name:"Дәндібай",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Орталық Қазақстан",
+    type:"Қоныс",
+    description:"Кейінгі қола дәуіріндегі Дәндібай мәдениетімен байланысты археологиялық орын.",
+    lat:48.30,
+    lng:75.20,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR93yBTISN2nGC1bEOjstq7hkqYVnbxxViiRzufwD1Q_A&s=10"
+},
+
+{
+    name:"Кент",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Қарағанды облысы",
+    type:"Қоныс",
+    description:"Орталық Қазақстандағы ірі қола дәуірі қоныстарының бірі.",
+    lat:48.15,
+    lng:76.10,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUKh8H8GJT1KWJP20DolgGKEi5TBLXTrDtnGnl5OAhAA&s=10"
+},
+
+{
+    name:"Атасу",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Қарағанды облысы",
+    type:"Қоныс",
+    description:"Қола дәуіріндегі металлургия мен қоныстану тарихын зерттеуде маңызды орын.",
+    lat:48.40,
+    lng:73.80,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOxQHTkpye6wsFrEiCe5NDT9R2jQ6MOPdoBZaO7DniXQ&s=10"
+},
+
+{
+    name:"Петровка II",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Солтүстік Қазақстан",
+    type:"Қоныс",
+    description:"Солтүстік Қазақстандағы ерте қола дәуіріне қатысты қоныс.",
+    lat:54.85,
+    lng:69.10,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRXOePZHHqVhG1yeoDR8IKZlcNyMOHenGxxIx1691oYw&s=10"
+},
+
+{
+    name:"Алексеевка",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Қостанай облысы",
+    type:"Қоныс",
+    description:"Солтүстік Қазақстан мен Торғай өңіріндегі қола дәуірі ескерткіші.",
+    lat:52.65,
+    lng:62.60,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEMkWJ2rSYQlyu3MiD_dhWyhcM7jafmPAPKMYaQb_gHw&s=10"
+},
+
+{
+    name:"Сарғары",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Орталық Қазақстан",
+    type:"Қоныс",
+    description:"Соңғы қола дәуірінің мәдени ескерткіштерінің бірі.",
+    lat:49.10,
+    lng:73.80,
+    image:"kola.png"
+},
+
+{
+    name:"Талдысай",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Ұлытау өңірі",
+    type:"Металлургиялық қоныс",
+    description:"Ежелгі металл өндіру мен өңдеуге байланысты маңызды археологиялық кешен.",
+    lat:47.95,
+    lng:67.95,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvnHPsUJwREpLTKw6bkjuaz0A56gzW8salmij3M0TVTQ&s=10"
+},
+
+{
+    name:"Мыржық",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Орталық Қазақстан",
+    type:"Қоныс",
+    description:"Қола дәуірінің қоныстары мен өндірістік орындары зерттелген аймақ.",
+    lat:48.60,
+    lng:74.20,
+    image:"kola.png"
+},
+
+{
+    name:"Андроновка",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Солтүстік Қазақстан",
+    type:"Қоныс",
+    description:"Андрон мәдени-тарихи қауымдастығымен байланысты археологиялық орын.",
+    lat:53.80,
+    lng:68.80,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIMzWVx-Dn7NWIohEvlFOIsjHD88rB2MKTTFYde1mIzA&s=10"
+},
+
+{
+    name:"Новоникольск I",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Солтүстік Қазақстан",
+    type:"Қоныс",
+    description:"Қола дәуіріндегі Солтүстік Қазақстан археологиялық ескерткіштерінің бірі.",
+    lat:54.20,
+    lng:69.50,
+    image:"kola.png"
+},
+
+{
+    name:"Амангелді I",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Солтүстік Қазақстан",
+    type:"Қоныс",
+    description:"Қола дәуірінің қоныстық мәдениетін зерттеуге мүмкіндік беретін ескерткіш.",
+    lat:54.00,
+    lng:70.10,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPgChWzv0R3fZe5MOmgvS-ghyw7mjFf6ckDfQfXjrzfQ&s=10"
+},
+
+{
+    name:"Қарғалы",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Алматы облысы",
+    type:"Қорым",
+    description:"Жетісу аумағындағы қола дәуірі археологиялық орындарының бірі.",
+    lat:43.40,
+    lng:77.10,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzRJTImiYfAlijt6U3tJzUOCZ7uTD108oRNbnM4_A-EA&s=10"
+},
+
+{
+    name:"Қараүңгір",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Түркістан облысы",
+    type:"Тұрақ",
+    description:"Оңтүстік Қазақстандағы ежелгі дәуірлерді зерттеуге мүмкіндік беретін археологиялық орын.",
+    lat:42.95,
+    lng:69.70,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJtz2hO2Uh5hS99gtF8OMDtQ78dBUbeV_TRfOE8pvfpg&s=10"
+},
+
+{
+    name:"Таңбалы",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Алматы облысы",
+    type:"Петроглифтер кешені",
+    description:"Қола дәуірінен басталатын мыңдаған жартас суреттері бар археологиялық ландшафт.",
+    lat:43.80,
+    lng:76.50,
+    image:"data:image/jpeg;base64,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"
+},
+
+{
+    name:"Ақсу-Аюлы II",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Орталық Қазақстан",
+    type:"Қорым",
+    description:"Қола дәуіріндегі жерлеу құрылыстарымен байланысты археологиялық ескерткіш.",
+    lat:49.00,
+    lng:74.80,
+    image:"kola.png"
+},
+
+{
+    name:"Бесоба",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Орталық Қазақстан",
+    type:"Қорым",
+    description:"Қола дәуіріне жататын жерлеу ескерткіштерінің бірі.",
+    lat:48.70,
+    lng:73.90,
+    image:"data:image/jpeg;base64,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"
+},
+
+{
+    name:"Молалы",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Жетісу",
+    type:"Қорым",
+    description:"Жетісудағы қола дәуірі мәдениетіне қатысты археологиялық кешен.",
+    lat:44.10,
+    lng:78.00,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYh9sQw_9mT-Q761ZgoZkzFiALPeZX7QMuoLLNqwKRMQ&s=10"
+},
+
+{
+    name:"Ақсу",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Шығыс Қазақстан",
+    type:"Қоныс",
+    description:"Шығыс Қазақстандағы қола дәуірі ескерткіштерінің бірі.",
+    lat:49.90,
+    lng:82.20,
+    image:"kola.png"
+},
+
+{
+    name:"Көкшетау маңы",
+    era:"bronze",
+    eraName:"Қола дәуірі",
+    region:"Ақмола облысы",
+    type:"Археологиялық орын",
+    description:"Сарыарқа мен Солтүстік Қазақстан арасындағы қола дәуірі ескерткіштері таралған өңір.",
+    lat:53.30,
+    lng:69.40,
+    image:"kola.png"
+},
+
+
+/* =========================
+   ТЕМІР ДӘУІРІ — 20
+========================= */
+
+{
+    name:"Есік қорғаны",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Алматы облысы",
+    type:"Қорған",
+    description:"Сақ дәуірінің аса белгілі патша қорғандарының бірі.",
+    lat:43.35,
+    lng:77.45,
+    image:"data:image/jpeg;base64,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"
+},
+
+{
+    name:"Бесшатыр",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Алматы облысы",
+    type:"Қорғандар кешені",
+    description:"Іле аңғарындағы сақ дәуірінің ірі қорғандар кешені.",
+    lat:43.95,
+    lng:77.55,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGbkqjsh6EqAcDn3Xx-pJqQy9V_18BJsWYzwdK6zBsPQ&s=10"
+},
+
+{
+    name:"Шілікті",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Шығыс Қазақстан",
+    type:"Қорғандар кешені",
+    description:"Шығыс Қазақстандағы ерте сақ дәуірінің аса маңызды археологиялық кешені.",
+    lat:48.15,
+    lng:84.05,
+    image:"data:image/jpeg;base64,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"
+},
+
+{
+    name:"Берел",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Шығыс Қазақстан",
+    type:"Қорым",
+    description:"Сақ дәуірінің жерлеу ескерткіштерімен және органикалық заттардың сақталуымен белгілі.",
+    lat:49.40,
+    lng:86.35,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEek8b9rbJq61_p9heZxC8KDkpl8sOd2b-decFVlsBOg&s=10"
+},
+
+{
+    name:"Тасмола",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Орталық Қазақстан",
+    type:"Қорым",
+    description:"Орталық Қазақстандағы ерте темір дәуірінің Тасмола мәдениетіне атау берген ескерткіш.",
+    lat:49.00,
+    lng:72.80,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX8nLhENeiLWNJpsC4pQbWt8kPFXU-Pl5mabTtdPVmyQ&s=10"
+},
+
+{
+    name:"Мұртты қорғандар",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Сарыарқа",
+    type:"Қорғандар кешені",
+    description:"Тасмола мәдениетіне тән ерекше жерлеу және ғұрыптық құрылыстар.",
+    lat:48.80,
+    lng:73.40,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX8nLhENeiLWNJpsC4pQbWt8kPFXU-Pl5mabTtdPVmyQ&s=10"
+},
+
+{
+    name:"Боралдай сақ қорғандары",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Алматы қаласы маңы",
+    type:"Қорғандар кешені",
+    description:"Алматы маңындағы сақ дәуіріне жататын ірі қорғандар тобы.",
+    lat:43.25,
+    lng:76.70,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStu_FV7ZQrJAgoo0rhaPnmMB2_S3HULvyRxKwZ-8mImA&s=10"
+},
+
+{
+    name:"Аралтөбе",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Атырау облысы",
+    type:"Қорған",
+    description:"Батыс Қазақстандағы сармат дәуіріне қатысты белгілі археологиялық ескерткіш.",
+    lat:47.00,
+    lng:51.70,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn6RzAQLt7aCkwjCI4jBGJuDLQ-A0pypJd5sjow9BL9w&s=10"
+},
+
+{
+    name:"Тақсай",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Батыс Қазақстан",
+    type:"Қорым",
+    description:"Сармат кезеңінің бай жерлеу кешені.",
+    lat:51.10,
+    lng:50.20,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSqCR2h9MEUKtFkkHc5koLMczuQTSJwLKcZ7uXM3sQPQ&s=10"
+},
+
+{
+    name:"Ұйғарақ",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Қызылорда облысы",
+    type:"Қорым",
+    description:"Арал маңы сақ-сармат кезеңінің маңызды археологиялық ескерткіші.",
+    lat:46.10,
+    lng:61.10,
+    image:"data:image/jpeg;base64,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"
+},
+
+{
+    name:"Түгіскен",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Қызылорда облысы",
+    type:"Қорым",
+    description:"Сырдарияның төменгі ағысындағы ежелгі жерлеу кешені.",
+    lat:45.80,
+    lng:62.20,
+    image:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk8BDg4OExETJhUVJk81LTVPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT//AABEIALcA9gMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAADBAACBQEGB//EADwQAAIBAwIEBAQEBQMEAgMAAAECAwAEERIhBRMxQSJRYYEycZHwBhShsRUjwdHhQlJiM3KS8SREFjSi/8QAGgEAAwEBAQEAAAAAAAAAAAAAAAECAwQGBf/EACYRAAICAQQDAQACAwEAAAAAAAABAhESAxMhMQQUUUFSYSJxgTL/2gAMAwEAAhEDEQA/AE44tK0dVq4SrYr1bkePlO2DxUxRMVCtKyLB4qYomk1MUWOweKmKIBU00WFgsVMUTFTTRYZA8VzFFxUxRY8gOKmKLpqaadhYLFTFF01zTRkFgsV3FGETEZCtj5VOWfI0ZDsBiu6aLormmjILB6amKLpqaaLDIFipii6ammixZAsVMUXTU00ZBkCxU00TTU00WPIHipiiaammjIWQPFSiaalGQZDXJb/aa7oHcGr6m8gPlXRI49a57ZCxB8ryFWWNc5YfrROc/kKnMbypXIr/ABByW2F1xHUD27iosakaW2PrVi2TnTg+ea7qOOpouVDuNgZIdO43qmkjtTGpvIH2ruc9VFNSf6JpPoV01MU1y0PUj6VwwqehH1p5ixYsMjpVuvUA0wkSA+NSR6GoYIyfC+PQilmhqMqFvD5HPpXNPpTawBTvhh86KIbVhh1dG9DkUnqJFLTkzO01NNOtaLtokyKqbZu1UtREuEkLxu0RyhxTqXsT/wDXjB9qByGqvKbyqZKMhx1JwHibSRcB0HowoL2KHeNlPoDS2g+VcC4/xUqFdMt6yl3EtJbFB1YD/kKCVI8jR1aQdGYDyzUyW+LSfbFWm12ZNr8F9NTTTDRNjOiqafSrUrJdoFpqaaJpqaaMicgemppommppp2GQPTU00XTXNNKwsHipRNNSiwsd5XpU5XpTeiporl3Ds2RTleld5XpTYj9Kmj0pbhS0BTlelTlelN8uu8ujcHsCfK9KnK9Kc5dTl+lGYbIny/SpyvSnOX6VOX6Ubg9kU5XlXOVTnL9K5oozDZYpyq5y6d5fpXOX6UZhsifLrug+Zpvl+lTl+lGY9linLb/ca5yzTnLqaPSjMnZYpoPnXNBpzliucv0ozDZFdHpU5Y8qa5fpU5YozDZYBNSDAO1DaPUckU5y/SucuhToHpNqmJ8lTU5C03oGKnLp5k7IpyFqflwTtTej0rmj0ozYbP8AQubda5+WPUYxTOgV3T27UZsNlfBPkHyzUp0KalG4w9eJU8QsR/8Aah/8q4eJ8PH/ANuH/wAq8KZungUY67dat+acqAAoGMdK+N7svh6JeDH6e2/i3Dgf/wBqP23oVzxyxjhLpJrPYBTXkEkfONLHHkK5JrbqrnsPKpfmz+FLwoHrYuO2RRdbsGIzspPtRP43YD/VJ/4GvEqCgYPk6ugras+HStFm4mjtgFDYOGbHnULzp9FvwtNm0ePWIBxrz/21SHjsUjMBBMxH+1Rv+tWteFWAjR3xPq3RsHceteW49+IOKWV49rFGlnFHspWMYPkc1S8ucug9TTXZ7AcSJIH5G5333Uf3rknE1jUt+WYgdcOpx9DXzWXjfEp5Vea7lfAwV1YB9hRIzNMoPiOB2an7GoNeLpP8PenjyDrbv9a7/HUGxt2HvXiJL6eznhnjm1AMraG3BHkfSvWccs+IPKotIkAj6ZbHt86h+VqfS/T0vg0OOhmwtsT6l6Ys+K290iMHVQy6u+wrFhtLhYzNdJyivSM4JO/T5UGe8FsJTDEruynw4yM4yB8hnNQ/K1W6TKXiaVW0ar/iCyOtY5ScHYkbEU9Z8QjvlzZyRk77MSCK+dxyAMwkVeaPiC9Qa2eCs0YlWNyqru7HbzOaT8nVj+i9XSb6PYuL4dIrcjz1n+1JS8QuISQ6QAg4xzN6yL/iU0FjrSZi5J077JisS849LcQvE5R0fYO+CwOd8Ht7VS8nVa7B+LpJ9HtPz02cFIs+W+asbyUHGmLVjVjfOKva2kMtrDdo7h5IwQdXmKDdcOhnjbWwhyQS2D4sDbJ8vSsl5OtdZD9XR+BVuLg4ysK528TYomq5I2WFh5hq84n4d4pZTCe3kE+O4ck+uQatNe3kEqc0PFqIxqUjJJxjFX7Gt/IXq6Pw3uZdjrBH0z8dAPEnU4aJQfLVQ7dbu9t+ejqCRp0EeVAkspQzJIk2T4dRXIHrSXl6v0XqaXwP/F/5gXkbEZzq2rs/FeUoYRq4z1D/AOKHHaf/AClRj4tAPbcUefhpwAAm574yaT8zVT7GvD0n+FpL2WJFdrbwtuCrE5/SiLcswJVE26+P/FLS281upkaM5Udm6UnATcXJjSBzgdQf3pe7rL9E/D0fhpC+8GrlqRns1dS9LLqEO3/dVYuGyYZivK/cewrp4eBEXhdCB2wR+9C87X+i9LR+F4r+GQE6HyDg4GR9alIouSQqr8mOBUpe3r/yH6mj/E8dMzajgjCnY11LrcBunzo4ti0ZLqG1A4x1226UosERLhWAJHhGPFn5UJUajDXfi05II679aPaCa4kJUHQniZivwiqI/DBCQVZpWHgycafvrT9jBKALqORVHXl92HyqGUkUMUZsXCAhldQzEDbA3+W5zR7HTcILZ5XbOWwucsOwFJXFykT3EXNQCQb/APb3Hz6fStrgtstq8dwrN/Mj3A6ioa/Sqs1rCwduVcXaGNo1xHGG2QfLzp5o4GQrIC4YYIYAjHoOlZsl607BYySF6k5rO4nxU8OtuXG7NM24ONh2AojKuIlYfRq4/C/A5dTJw9Fc9CJnX9Af6VnL+EouYVgneEZwATrXH6GtKwnnS2/nM0r6QS57k9qYlv44Vd9LALgZI6k+XtVqb/QcEujzt5+CJ2UGG8jlxnaQFMD2zTnD4/xhaKVn5F7H21TAMPk3963rXiCToTEpA1MBnoAPP6Vz+JwrKY9Bwracgen/ALqsycWZy2160rTNYPrcEFXlBHbpvikX4bxSK85qWetP9JGM/pXomv7dJFRFYltzhegorX0KoNyNQ6Y7VKpDeR59+FXFxEqnhyI+c6mxge1Bk/DvEpkEaSQwoMA5JGofT1/WvQJxNWtuc6GIZ2DnTmkOIX1wix8Qgzy0Oloznei0hciq/hy4RQ0rxPIoOGBY/p0rQsuHwyvNz4YvhClJIxk+tAk/EcUhVYoyARsxrr3rBxOgALhTpzn2/WmmFMcsLW1s1kWFZBHzMaTISF9FB6Clri8eO7ZNGoDdR5npigNxAKki9ycj3pa2leS8ebZlHTbvTpdk03wegtGkWPN0+HJyATmm2II6beVYJ4jc69IjVFX/AHGqtd3E76RIFTIwT0NQ5Gi0zaRYoVxFpRSclVGADVXuYIRjUAM7k71nq4YEyyZwdh5ihz8QtkQjKAAbu3SoUm+h4Iflks5RqflyEd8ZI+lZ1y/C2eJJmOVcaCWII9j1rzdtx6QcSLoFjiMhj1IRg9dNJXf4j4gZWMohZcnSGUEdPOtMG+CeEe0vIn5TcudnUrjfAAGep269valLHh8sk6hZWRVOdSnZ/mQRXnh+LXlh5c0XLfIUtGdtJ67dq17eaeO1WaG6E0JACBdsDzpSg0uQVPo9I0F3gJFcKigY3TLH3OaQu7y+tp1jlSFi69QSFz796Rg4tcLqknuAVOyjTt9ateX7XMeXCqq75PnWdV2DZaWXVcaJNCoBkbnrsP6VyhJbSS2MZRYphqPU71Ku0TR5cXzCcumYhjScDOfamY5LciM8gtKGDFmcMrDy7VnabmVTcRZdIzqJHVa7FNDzdTMeU5BYZ6HzrVIlG/BEk2qCQKsEblw4J884OOoGQPamjHBDIsnM1ISVBA2yfTNZcfEUllZAnKjOWKg+LGTgY8ztQ5LowqJ1YJ4hhGbGKnE1TB8Rtlg1ytkkjY4zp/bHSnbPjMMFvmbPVVBx1HbvXI7hb6zZmXVOBrYea48vKsriFmUtIZvjGF8JG+SKElVMX9o35PxBE6BbNGDnJLsoIwO4HvWNc3jXKIZXYnVq0dA39qtYRRiK3aZ8oqOoKqf9Wc5+gAoVrZI2iRo8u+SFOx2HQfpTioxKds0rK/Wa4RJ5NDouAmt8KPLAwM9O9emjuoJMFiAwz/p6H9f3rw9ogaRmAZSgJZgOnatfhS3Ll5I3JiYAaX2OaUortDTPQw3UCgokhAQHIO2fv51WKaJxJupJkxnPoPvpSsNuSpR8suc9OtUQYt+pBd3bSfLO36AVkUHjvIXWR0SIaN9ff1+Xb/FX/Mq8yq6L4m2JGNuvnn7+qQiaC3RQvjbc9sA77UxHbS81pCoUDIBI3O2KbCgPEuKSG8t7OCLxGRcAHfGM9KamDtacl9QJGSuc4J8/vt2q9rbLC5uZFDSsM5xsuOlVlZpW2VguCTn/AFH7FDafBNGHL/0QxGgxf9MrRY718RNJ4iNgQNx/jBqcTE8cesnbfwik8r+ZXDAlR4D9/T2q0jO+R28laRVdclvhVvShW106SKFcgpknI7DbOfnVmJFs3XSBgBtjSkyvHZcyDBZzjJ+tUxLsctGdbYSTsHZjq0s2/YUGbikcF3HBzMbDBxjfOcZ+96zp7plQpp0hTs2NsVi3DJLLqQk53y3XNVtJrkNx3wesm4hHawOZ5gxI6ZO+dx1HlivLSX15cIebO5U4OnO1KPICfi7dz2o0UF1OP5FtM4xnIQ4+tVHTxCU8i6TvGCAQVbxMrdM+fzrd4FZ2d9bT6w2otllYZHtise24PxG5lCLAyDuz7AV6vhNl/DoBDzmk/wBXlpPpWevJRjw+S9NZPlGbF+HYHm8M7qn+zrn3rW4fwsW0DWrF3h15GcAj0B/rR/y+puZEyjJ6dKI8s6AYhMh6EZxj1FcstaUuDZQjHkFLZzWusxhnU7rpAyvp13NCLpIwjfVFIRhVZgSfarxwT3Opw8sLA7qwznrR444Il13JE2N1JXcCqTSXJk4tsSh59tqEchBzvlNv3qU/mGVmGgcsbrp61KmwxPFT85NAjkcRqMbHoPKg8lJM5f4ujDsew9KPJBMraSy79d9xV47ZV/mmFnjYYZvI+fyrtyMaB28nIjHOUg6jkj6HBpvh4s5JpRhs7BWkwdW+/fGPnUg4aiqVIZ8NsT5539qFd20ySP8Aly0caucMBtvuBTpMdtGw8cMtry4bm2RxuDkeHzAwB1/rWebmfmm0ZYnRCN4CBuPbNcilkBVZWErdlI8QFPW8BB1qqKO4HU/1rP8A8l9ic0ZkUfyzAWQKSHBYjy3A+xXYG1uoVJhArdFYAk4x1/oK1hbSKF5RHfdtsn0pm3spGXFwUHpnNS5FKjFMls7mN7d1YHAMku/Tv5CrwNxHwaeYFXwryZAV/Y/vW81l/MzykIUZJx1ottYy6EJUDIwcVL1LKxrkpanmIuY3Ug+LWRnGPSrXHMCSJDgsR4Vzuf7Cm1tmVWVUJ379/lXWjljH8uLJO2w6/M1CY7Fo7eVYf/kBQxxqxnb/AD2z612STEY1M3KU7rn9Pr+3yoscMjnlgkLvq1HJNdPD0lQK5YqpB1Z60AcLvJEJCcFunfb60sAUBMjeIjfG6rucD1wOp9KbktFRwEnOF+FWORQjFIQoVA6r5H4tvWpffAJ8GVftIDuBrU52/wA9qyWjTSshkYEttt8J7/foa9LfPFNaYC6HA8JcdffpWE0JaBUkXLDIUZ6H/wBGumHRjLsG+JJOXI3gjAJCDY/e1WcBLeQBSQi6goGAv/I+tUV3R1jRSzPsVHb73q8cTJPJbHxtNt8XXB+HP70TfwUStpZ81OU0GqEE5B8X1rkthw6J2YW6HTuFEQb7961haPEhDy6k6kIdIPqaqOJW9ugWJASvbpWVybNf8UilnEixKUXSOyqoVd/IAYojAhi5A0Kf94B+lcF0J/BGpTJ1EjqKSeK9e4YfyJI9yc5BP70Vb5E38NOOMXkat41weg2Yf0IqStZ27ASFycfBgNn9KVe+Fkv5cRmMYwGLZGfnUteKM7YlGrfcr0FJ6Tqx7lOhqZZprdWtImVz01gAVwQXZiVrhwjJueWx/rTMaq8iTJNKO+nzGKFdS27y5Mh1kbHJrNK3Q2zkFxCz8pmOs9m+dXmgjjBZlLRsegPf+1LC1N3Jrt3jkk6bNpP3tRrez41HLvGugNsNQbNG2k7FmxR5Wsx4YX0E4wo6fQ1K9K3DIZsNdRqXPlUq/wDhN/2eN/Lg6iGIUnAwo2Pvtj2q1vLGgEE6hmByracahXrzFE3whcb9qyuIW0YVjGi6wM9gMVomn2RfwxMw20imNiIidh/tz5elCNxAmBJLsxJ3OBj50flxTwki3ZcruD0Hz86P/ATdDJiKgEd8frWiaXBLEU4lA7B0jZgSMA74x9/rTCSaYx4cucnrg/IU9B+G7UOEJnQqMkLKRq3x1HUZpm4/D8Soh58rYYDLnIoaQ1JmSL4QMebJpHbA670OTiMkcjuV1IdgFOf1zRW4PIZZQ7rhBkufKhNwu8jiL5Ucvq2cCikOxn+IlmidI5FC7ln3yPI1pQ37sPhcIOhORWFb8P4hPGDbCORt9tXfyNbNpw3jAUc5Y85yQKhx+FqQ5JxCRVGjOx8q408zsoVlI2B1d6kVrKzszK3gOGAO2Riiw28isjlGTbHvWVMrJFDO0a7ePfGEzkUFp5c7q2QN8/2rW/hsWCcnffeiJZxoWZQxJG+TRgPNGKJ3+PluzH1rrSyjUVBx5Z2zW0bSMuGOdh0FRraLTjAGTjcUtthuIxOZMU8ahkHbb9qy5YWadwCEGfApGB6/Pzr135GMHxb0D+FW0ueazyx9gdgPenFSiyZSTR4Wc6ZR4mXO/g6eh/xSpnj16NbF1ORqG3375r3M34S4ZJIH1XCEdQJTuaD/APhvBgpVjc7nOeaa6uDHk8zLdStbkNMwCg7hRuT65rGxdpLkOjA9s9a+in8J8FwUW3cA/wDPrR1/DfBVUL/D4ioGN8/PzoTS6Dlnzz8/O8ioSfBtiiw8TeQsDH4QcEYIx9+tfTbe0trVQttbxQhRgaFA2+dXEUakhEUBviAHWpbT/AVnh7aCXiUAWVlKdMAaj16/Zqz8Hh1okdtfSqp30RFR/WvcZwMDp5VwsqjJOPbrWfRdmFb8DZERoyYsZ8LsfCKb/gNlIMSqSe+klc/1rQ5oEgQA7jNXyc52P96mkPJiltw2yswVt7ZFz36k+5prONhtjaqtIAD4hgb49O9AW5iZyitnHcUXQhgyae+PepWPxD8Q8PsHCzO4JJAIXOcf+6lFP4HByK8ilXwu779FXY+567Y70vdlpVciRdAOllBx/nPyFZwjigVkjkkc426Ekdhk9smrc6NWlhvCqs5DNltj4dgPpQo/BDdjKkLG2KaSFB05z1757/WtFLtZcwoF3G/SvLWd7yuISLpPLdjuTucHz963BGlxGruGTyKHGAO3rVsKG59QttTs7TI2U0Yznr9Kl1cBbcDB5bMunLbkk+VJwS8ucqdkI3cnJJ7j5nYe3pXEmNxYF4QVVG0rvjIzt+lFhQ3dTRqfDGeYq4O25UefrvWRxSSa3iELkgsmWXbBPc4p5plt3PKid3nQl2I+FRjP67UlK8t3cQPdqiNjAGcYX+9UIc/DcemJZJCyBm2wNzjbHy3r0bSoFJPbfr0rztncxx3EdurlsZMmG6LjC/fpRby9ZpIxHp8ZIOWwFGOp980WKh5bjNy9vEdNxM4c6sZRdI3H7D1NXuLka4xGQoiGW1HrtsPvyqlrHGkTFZDqkAZ2/wBR+dVxCbozMQUjIVVY9W7n16/eKHIKH4D/ACkJJLHc7YFW1ABievWlJ5kCM3P0R5wXxsO2KUW9lubockNylyNTMMN8vPyqSqNTVncMdqsCTvSMUuuRFXThmwcDYbUyJBkBQFB7k/Tb2/SiwoMSAAWYb7Y8zXTIqnTjt0pZ5guMY8slutc5pEQ1NuR2osKD8zKhgrZI8jVc4l32yMaT50H8wrByfCqnpgCo91FGdEjIkhGoZ32pWAwzEjb9/vFdBJXbOrtg5pT82WONJXIGFPU7Zqj3hjChyqs4IXbOaLHQ5GSW1M2Fx0Hn51NWPgXO9JxXJZOoAQBhqOD8z5UjPxm3jQKZfhOhvFgauvWj/QGyHICgtnbrVJZAi6jpGSANQ61hQXUsscUjyJEzeJgc50HcKPXGN/Slru+nkvrO0g5fibJLvlgBU0B6F5YyrGZ0GkE5Bx7UGS9ja0DASAEbHSSffalzcJEmiBUWQAqiBdtu+1Z095LPBDG4ikYuVGvbG221JcjaLx8SXiKvyCVSCbQ51aemTjcY32p7h9uP4Upd1GxII29N/Os0w2kNty7kI7SMS2nwlu/+Penri812wlslSSDGnSQAPmKJK+gPHca4bxa7u55tKSpFLy10MMDIzt0865TE/EJ+GXkkmI7e4m+IZyrjs2POpXSroxdWabarcLJJFiRt1yc4Hv3+8VR7VZMm4kTXk5K42Y74xv2/albqWXmuxYtqPTrt9mj2VnMf58kkcUYOrJbPrt71h0jQHe2pgKvzVUZ0hxnK/wDIj3H9hT1tctPMsaxMxC41FSVzjfYf4pO7Mj5RDpjU4bV22xn3odnMtsD+YbTETlnxs3pnypp2gfDNJrcSIdX5gpzNTnJGewGdsH4htt3+bM8sUNnCYsxQt/KBC7EdPvvQTKkccEcRBikcyxLn4TsdJ8t9wfXFAjEKiWedw+xV01f9PPcDtn600AzYzK6S68q+khgx3ByetJTyFzlGBKeEHT138/Oq2N4rTT2rKRLgZI6k9yPnufeucOnZhJG2GZ/hyO/Q79v6VVCLxyx24d7gMZtAOlcDJBPX2rsDFCZZGVpMZ0lhpHkBtXLmES8Sgtw4ZmxrCNvpGSd/YfWpdR8yXlW6lo42ywI2A2C/rmlQDE7XkUsarIDISFYk4C5Gc+e3f0FaTSxcNtAVAmdPCutsnGTv8+9JWKgSmdGLEAx6zjCMdyfYD73rK47cFb4roaXm4VmIwBvn9ant0M1xNe8SJMUkaRRKRGrrq1tnGrGR03G9XhhZCrpcFkReTnQoDHODjG+333rNn4ksJiga4UnbXgaSfSlLvikgTVbtiOMlVCj2OB/eqpsEerE+CocqwGSGLBQSB5UAX3KKuVCmUlEXUASM7e/xb+tZHDo5OUk9zPIxcEtHgDH/ABzQbjiCiNpySbpwNAH/APOPlqPvk0lHmgs1RxJpZmSJUd0bSRzchfMmizXM7CNUVWjaXMrEtuM7KOuDsNvQ7b74XCYOffNNKkaBEK5Vfhweu3fGaYVreJ9Ntzjy5McyZiS2cdPXGfYUNc0NGw84IeVpXYqwG2O/me3fr0oX51WuJXTJCeFXPi6jffy/rWVOjXlzDBiU2igmRAuQ752+ffIrQC2os1jSJNSFkGE3AJwf0pJUBe64jicAMOYcN4Muf26fOlS8c/EoZHJEsY1ZIGw79fMfvSsUEpjDSqUfXqVRnOB0B+VSAHmwaUXwys8iqdiDnOfPfH0pugHZr63jt3EsrySqmcqoIP3isvh9pNeXHOutawRkskKjBO3f61s3MYhBlcZd9lQdOgPv5VnwT3cv5V5G0RqpIQNnLeRPYetKL4dCfYaafnXSx2yhm0+InGBjoufP+1Ut7ZRxcTsOfKwGgRIAIxnucn+nStaMxwBFjAjUp8Hlj7/WrwMhn8BJVt1boDUOVFArtjBE7JjBX4sE7fZ7Vj2NlckySzPFqXHKGCuhQdz/AIrebljmjlrywmRk7dP8Uq08hktgzRIEY8x032AyNqSdLgGUFnBFdo2BIzI+8mSASB5/IfZpS1KQ8NW01FyNzhSuT8uppi8mS6eRbcHmwjqwI1ZGR/WsJluwXe5XSdshtyBVQV8MmX9D+i2U6jEytgKzaATtnAOTUpW2uEFy4kDIoG3XA6dMedStKRHJYgzlRMwZNWVbGM9O9azMkMMazKqOTpBGTlcHfYen1pc2lux1P49CnILNjGT0PtTKLFHGI4niSXl/EMALnufP/FY5RLpiDtFLcNy4+aOgGBnbtjp7VXlxyRtzpHABICqpO/YnP0plbpHmNnEiO2o5fYbf+zS38Pih1SPMZGY+FsYAPpirTVCpgDK9toiutEfM0PC2PDIofOn5gnb/ANZ0ZBFcWymVijQk6QoBY4J+IDY/pSElu9zbOYvGnKI/mNgpkjOk9zsPLpSlnxRLWIBm5j6dMo6MB0wM9aurXAXQzcqsUSXx1Q3cKho3A8Mxz0ydh12965DfwsJLrWRnOFcb+Lck+4NM2vEYr2Nrpio5Y5aIMZyfLy7DPlWa0QseLsrcsQ3IJwBsrZ3x6f3qor8YrHYJ1bijzW6u8iWjAaV1AMSD2Hzocc5kSaeQOizKZDnJ2Gce/Tp501wziFpbJcSGRRqfRtt4Rk5P1NKxcRtG4cAzCSaZlyCMCNAfXvt+tFMVoMkk1rw/SY3izjTn/WzsNh99KV/MpdwRmeTEaSagWI8ZJz132HTr1oXEbxruZYUfTF4iXBJ6DGB9aFNDBLlIndIwoGNtPn/ahL9Y7GeJ3EMkhaII7Y0ocjI8z8qzXtLs34hGks2pzpYEKCd/fb9qYtbS2t7dpCcNkso38OPl512xWaV45/DE2QmhgSoAOTv86pcCfZr3N28dmEXU07EKqEqrH165FZ7W7NcRLGixMzHQzYOEU9h327jb603cz3StHCsqBpfJsEebY96VjklibktJznVsrKW65J8+o3+uKhcFG/b2cHDoOUGkCNJqJG7MT3PvXLqW0IVWZjl9YEZ8RGRvnyrz73fNkSGVnaSLYsG2Jp9E5tjzJgz53ZGbGcEYA9Nz94qK/WyrNGPXGDHH4Y869OxGPMk/vSKzo9w5V3EbkanGcAYJ6nzIAAHfFOOJXZ+WNKy7gZBGOnzrpj5EIjjyxbO4GyYGM/qelKxgJiElE7nEbKo1MT1I6evtQop24XbyM8ZM0mSsjLjOSdgP74709cJGWARGJDAr6Gs66ZJC/NkfQFxqYHCn09aE7E+BY8XiEeiROZhtgxIOfU0aO6hYLGmiNcg6UA2AoDcJS4jOZipyAWI2G/70ndCCwV1hu/zNyRpT/h6ntW+CaMsqNx54gSEYtIU0ZJyQK5+aT+QurT2CnpXnbW7nKaZotQ1YHiyRtRJLxo4YTIHQlgVTGDjP6Co2isz1i3HJKRIquunB26nvS6XfLkk58igmX4mAPLXHb1rDa8YyZjVuvhHQL/muiCW5WR5F2AywAJAHrU7dA5G3DNKLllmZzJI2ld/IYAA+tOTQQTXCwyTLokBIkY7AjrvWUkcv5gThJRIBpYHICnB8WfPr71S7M9tYx8uPS+CF1L4cHv8APHSlgrDIT4vqh0aIWfspXoR5/tUoFtzWP8+Lfc6ixXPTyqVfKAXtuK3JlaNn8RwB5Cnw+tUeMsdIAwR0+dSpU6kUmKLLCCQTfmyNBVihGQwNNNc8wBFlIQLhcKP3qVKnvksyZ5JDM6NsSvn1xSqxxteFW3Gc5x+lSpW8ejF9h1ihXR/LPjXAKsQd+n7VnXF3KHjaR9Rjbc/7s1KlXEADTsAVABDdKmrUVJ+XzrlStCbHLK4+CMr4jlc9quJzDIEKBwmS2TtUqVNcjs5bSvNIVK60YnSpPX5mnHAih2XfBbTk4+VSpU1yO6R23j5uuV4tQI+MncD0wazmupY5XfV/LViq699vX9KlSnFCbNC04q0jDkICWGCNA/qa1bbjTq4kNum/g2Py39sV2pUzgioyZyW7uppVETRwqvwkkls9N8CmLIzxkCS4BRhpYAHJOalSsmkXbCTXUrLoTZVHTOKyVup7hXgIWXB1NkYVMD6n72qVKqBLE4DxOaRnkvmSAqZAoAOUyd8dv39KYW0eeaMl5Hjk8KqAi6h55x/Su1KeToVHLawtlvZfy8EjPFJgzOwIzjOw28/KrS3EQYGeNmVM5fAJQGpUpJtuhtUhscKivYXFtcEvv1BHQ4P9PpROGSjh8jxajKzr4kbdfXH+fKpUrLNlJGw97K0Th40USdwd9+/7CqHiTCEBoIzpGB1Pb7+tcqVhk+yqE7oteOoAWNYwfCvTJ71KlSqU2Kj/2Q=="
+},
+
+{
+    name:"Арал-асар",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Қызылорда облысы",
+    type:"Қоныс",
+    description:"Арал маңындағы ежелгі қоныстану тарихын зерттеуге мүмкіндік береді.",
+    lat:46.00,
+    lng:61.50,
+    image:"temir.png"
+},
+
+{
+    name:"Шірік-Рабат",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Қызылорда облысы",
+    type:"Қала-қоныс",
+    description:"Сырдың төменгі ағысындағы ежелгі бекіністі қоныстар кешенінің бірі.",
+    lat:44.10,
+    lng:61.20,
+    image:"data:image/jpeg;base64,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"
+},
+
+{
+    name:"Бәбіш-Молда",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Қызылорда облысы",
+    type:"Қоныс",
+    description:"Арал маңының темір дәуіріндегі дамыған қоныстарының бірі.",
+    lat:44.20,
+    lng:61.50,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhqsL7PscSWjbEMqh3FLI17-4hChRUpABGa2rfOjrvyQ&s=10"
+},
+
+{
+    name:"Ақтау қорғандары",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Жетісу",
+    type:"Қорған",
+    description:"Жетісу аймағындағы сақ дәуірі жерлеу ескерткіштері.",
+    lat:43.90,
+    lng:77.00,
+    image:"temir.png"
+},
+
+{
+    name:"Қарғалы диадемасы табылған қорым",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Алматы облысы",
+    type:"Қорым",
+    description:"Жетісу өңіріндегі сақ кезеңінің бай археологиялық кешендерінің бірі.",
+    lat:43.45,
+    lng:77.15,
+    image:"data:image/jpeg;base64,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"
+},
+
+{
+    name:"Майәмір",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Шығыс Қазақстан",
+    type:"Қорым",
+    description:"Ерте темір дәуірінің Шығыс Қазақстандағы мәдени ескерткіштерінің бірі.",
+    lat:48.90,
+    lng:83.20,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrIuMwH4jpRDgF2H4gst2d9MpQiJf5CmcwV2oAGJvk6w&s"
+},
+
+{
+    name:"Қырықоба",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Батыс Қазақстан",
+    type:"Қорғандар кешені",
+    description:"Батыс Қазақстандағы ерте темір дәуірінің ірі жерлеу кешені.",
+    lat:51.30,
+    lng:51.90,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmAA55RGZyPCrSU1Uktp7L__n779Snh12LsbiSceFFcg&s=10"
+},
+
+{
+    name:"Сынтас",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Батыс Қазақстан",
+    type:"Қорым",
+    description:"Сармат дәуіріне жататын археологиялық жерлеу ескерткіші.",
+    lat:50.90,
+    lng:52.10,
+    image:"data:image/jpeg;base64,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"
+},
+
+{
+    name:"Ақбауыр",
+    era:"iron",
+    eraName:"Темір дәуірі",
+    region:"Шығыс Қазақстан",
+    type:"Археологиялық кешен",
+    description:"Шығыс Қазақстандағы ежелгі мәдениеттердің іздері сақталған археологиялық орын.",
+    lat:49.90,
+    lng:82.50,
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYqRuhGTOlCtcEn_a0_j8UB5WJuWD6yYo4WOuN5QXvxw&s=10"
+}
+
+];
+
+
+/* =====================================================
+   МАРКЕРЛЕР
+===================================================== */
+
+let markers = [];
+
+function getColor(era) {
+    if (era === "stone") return "#78B9E8";
+    if (era === "bronze") return "#347DB8";
+    return "#153B60";
+}
+
+
+function createMarker(site){
+
+    const icon = L.divIcon({
+
+        className:"custom-marker",
+
+        html:
+            `<div class="marker"
+            style="background:${getColor(site.era)}"></div>`,
+
+        iconSize:[18,18],
+
+        iconAnchor:[9,9]
+
+    });
+
+
+    const marker = L.marker(
+        [site.lat, site.lng],
+        {icon:icon}
+    );
+
+
+    const popup = `
+
+        <div class="popup">
+
+            <img
+                src="${site.image}"
+                onerror="this.src='archeon.png'"
+            >
+
+            <div class="popup-body">
+
+                <div class="popup-title">
+                    ${site.name}
+                </div>
+
+                <div class="popup-row">
+                    <strong>Дәуірі:</strong>
+                    ${site.eraName}
+                </div>
+
+                <div class="popup-row">
+                    <strong>Өңірі:</strong>
+                    ${site.region}
+                </div>
+
+                <div class="popup-row">
+                    <strong>Ескерткіш түрі:</strong>
+                    ${site.type}
+                </div>
+
+                <div class="popup-description">
+                    ${site.description}
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+    marker.bindPopup(popup);
+
+    marker.siteData = site;
+
+    return marker;
+}
+
+
+/* =====================================================
+   БАРЛЫҚ МАРКЕРЛЕРДІ ҚОСУ
+===================================================== */
+
+sites.forEach(site => {
+
+    const marker = createMarker(site);
+
+    markers.push(marker);
+
+    marker.addTo(map);
+
+});
+
+
+/* =====================================================
+   ФИЛЬТР
+===================================================== */
+
+let currentEra = "all";
+
+const filterButtons =
+    document.querySelectorAll(".filter");
+
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function(){
+
+        filterButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        this.classList.add("active");
+
+        currentEra = this.dataset.era;
+
+        updateMap();
+
+    });
+
+});
+
+
+/* =====================================================
+   ІЗДЕУ + ФИЛЬТР
+===================================================== */
+
+const searchInput =
+    document.getElementById("search");
+
+
+searchInput.addEventListener("input", updateMap);
+
+
+function updateMap(){
+
+    const query =
+        searchInput.value
+            .toLowerCase()
+            .trim();
+
+
+    let visibleCount = 0;
+
+
+    markers.forEach(marker => {
+
+        const site = marker.siteData;
+
+
+        const eraMatch =
+            currentEra === "all" ||
+            site.era === currentEra;
+
+
+        const text =
+            (
+                site.name +
+                " " +
+                site.region +
+                " " +
+                site.type
+            ).toLowerCase();
+
+
+        const searchMatch =
+            text.includes(query);
+
+
+        if(eraMatch && searchMatch){
+
+            if(!map.hasLayer(marker)){
+                marker.addTo(map);
+            }
+
+            visibleCount++;
+
+        }else{
+
+            if(map.hasLayer(marker)){
+                map.removeLayer(marker);
+            }
+
+        }
+
+    });
+
+
+    document.getElementById("counter").textContent =
+        visibleCount + " нысан";
+
+}
+
+
+/* =====================================================
+   ESC — POPUP ЖАБУ
+===================================================== */
+
+document.addEventListener("keydown", function(e){
+
+    if(e.key === "Escape"){
+        map.closePopup();
+    }
+
+});
+
+
+</script>
+
+</body>
+</html>

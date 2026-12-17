@@ -1,0 +1,873 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHEON | Digital Archaeology</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --white: #F7FAFF;
+    --ice: #E8F3FF;
+    --blue: #78B9E8;
+    --accent: #347DB8;
+    --primary: #28669D;
+    --navy: #153B60;
+    --text: #253B50;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(247,250,255,0.92);
+    backdrop-filter: blur(16px);
+    position: absolute;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--navy);
+    border-radius: 12px;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.lang {
+    border: 1px solid #D5E5F5;
+    padding: 9px 15px;
+    border-radius: 9px;
+    color: var(--navy);
+    font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 790px;
+    padding: 125px 7% 85px;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 40%, #D9EDFF 0%, transparent 35%),
+        linear-gradient(120deg, #F7FAFF, #EDF6FF);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#78B9E8 1px, transparent 1px),
+        linear-gradient(90deg, #78B9E8 1px, transparent 1px);
+    background-size: 65px 65px;
+    opacity: 0.10;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.hero-content .eyebrow,
+.hero-buttons {
+    justify-content: center;
+}
+
+.hero-description {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+}
+
+.eyebrow span {
+    width: 28px;
+    height: 2px;
+    background: var(--accent);
+}
+
+h1 {
+    font-size: clamp(45px, 5.3vw, 76px);
+    line-height: 1.15;
+    color: var(--navy);
+    font-weight: 800;
+    letter-spacing: -3px;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #607B94;
+    max-width: 510px;
+    margin-top: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 38px;
+}
+
+.start-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    padding: 19px 27px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    background: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #347DB833;
+}
+
+.start-btn span {
+    font-size: 20px;
+}
+
+.hero-note {
+    color: #7791A9;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* CONTINUOUS ARCHAEOLOGY IMAGE MARQUEE */
+
+.hero-visual {
+    position: relative;
+    z-index: 2;
+    order: -1;
+    width: 100%;
+    min-width: 0;
+    height: 285px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin: 0 auto 12px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.hero-visual::before,
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 9%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hero-visual::before {
+    left: 0;
+    background: linear-gradient(90deg, #F7FAFF, transparent);
+}
+
+.hero-visual::after {
+    right: 0;
+    background: linear-gradient(270deg, #EDF6FF, transparent);
+}
+
+.hero-image-track {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: max-content;
+    flex: 0 0 auto;
+    animation: archeon-image-loop 42s linear infinite;
+    will-change: transform;
+}
+
+.hero-visual:hover .hero-image-track {
+    animation-play-state: paused;
+}
+
+.hero-image-card {
+    width: 178px;
+    height: 224px;
+    flex: 0 0 178px;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid #B9D8F0;
+    background: #DCEEFF;
+    box-shadow: 0 14px 35px #153B6018;
+    transform: translateY(0) rotate(-2deg);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.hero-image-card:nth-child(3n) {
+    height: 250px;
+    transform: translateY(-10px) rotate(2deg);
+}
+
+.hero-image-card:nth-child(3n + 2) {
+    height: 205px;
+    transform: translateY(12px) rotate(1deg);
+}
+
+.hero-image-card:hover {
+    transform: translateY(-8px) scale(1.04) rotate(0);
+    box-shadow: 0 18px 40px #153B6028;
+}
+
+.hero-image-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes archeon-image-loop {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-image-track {
+        animation: none;
+    }
+}
+
+/* PLATFORM INTRO */
+
+.intro {
+    padding: 100px 8%;
+    text-align: center;
+    background: white;
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.intro h2 {
+    color: var(--navy);
+    font-size: 36px;
+    margin-top: 20px;
+}
+
+.intro p {
+    max-width: 760px;
+    margin: 20px auto 0;
+    line-height: 1.9;
+    color: #70869A;
+    font-size: 14px;
+}
+
+/* TECHNOLOGY STRIP */
+
+.tech-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 8% 100px;
+    background: white;
+}
+
+.tech-item {
+    padding: 27px;
+    background: #F1F7FE;
+    border: 1px solid #E0EDFA;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.tech-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+}
+
+.tech-icon {
+    width: 44px;
+    height: 44px;
+    background: white;
+    color: var(--accent);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.tech-item h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.tech-item p {
+    color: #70869A;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 35px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer p {
+    font-size: 11px;
+    color: #B8D2E9;
+}
+
+footer strong {
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 115px 5% 65px;
+        text-align: center;
+    }
+
+    .hero-visual {
+        height: 235px;
+        margin-bottom: 4px;
+    }
+
+    .hero-image-card {
+        width: 145px;
+        height: 185px;
+        flex-basis: 145px;
+        border-radius: 16px;
+    }
+
+    .hero-image-card:nth-child(3n) { height: 205px; }
+    .hero-image-card:nth-child(3n + 2) { height: 170px; }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-visual {
+        min-height: 430px;
+        transform: scale(.85);
+    }
+
+    .tech-strip {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+@media(max-width: 480px) {
+    h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .hero-visual {
+        height: 205px;
+    }
+
+    .hero-image-track {
+        gap: 12px;
+        animation-duration: 34s;
+    }
+
+    .hero-image-card {
+        width: 125px;
+        height: 160px;
+        flex-basis: 125px;
+        border-radius: 14px;
+    }
+
+    .hero-image-card:nth-child(3n) { height: 178px; }
+    .hero-image-card:nth-child(3n + 2) { height: 148px; }
+}
+
+
+/* COMPACT HERO: барлық негізгі элементтер бір экранға сыяды */
+.hero {
+    min-height: 100svh;
+    height: auto;
+    padding: 102px 7% 28px;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    align-content: center;
+}
+
+.hero-visual {
+    height: clamp(150px, 23vh, 205px);
+    min-height: 0;
+    margin: 0 auto 8px;
+}
+
+.hero-image-track {
+    gap: 15px;
+}
+
+.hero-image-card {
+    width: 145px;
+    height: 178px;
+    flex-basis: 145px;
+    border-radius: 17px;
+}
+
+.hero-image-card:nth-child(3n) { height: 195px; }
+.hero-image-card:nth-child(3n + 2) { height: 164px; }
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.4px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    max-width: 780px;
+}
+
+.hero-description {
+    font-size: 13px;
+    line-height: 1.65;
+    max-width: 570px;
+    margin-top: 12px;
+}
+
+.hero-buttons {
+    gap: 14px;
+    margin-top: 17px;
+}
+
+.start-btn {
+    padding: 13px 21px;
+    gap: 15px;
+    font-size: 11px;
+    border-radius: 10px;
+}
+
+.start-btn span { font-size: 17px; }
+.hero-note { font-size: 9px; }
+
+@media(max-width: 850px) {
+    .hero {
+        min-height: 100svh;
+        padding: 92px 5% 24px;
+        gap: 2px;
+        align-content: center;
+    }
+
+    .hero-visual {
+        height: clamp(140px, 22vh, 190px);
+        min-height: 0;
+        transform: none;
+        margin-bottom: 8px;
+    }
+
+    .hero-image-card {
+        width: 125px;
+        height: 155px;
+        flex-basis: 125px;
+    }
+
+    .hero-image-card:nth-child(3n) { height: 170px; }
+    .hero-image-card:nth-child(3n + 2) { height: 143px; }
+
+    h1 {
+        font-size: clamp(30px, 6vw, 43px);
+        letter-spacing: -1.7px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    .hero-buttons { margin-top: 14px; }
+}
+
+@media(max-width: 480px) {
+    .hero {
+        min-height: 100svh;
+        padding: 82px 5% 20px;
+    }
+
+    .hero-visual {
+        height: 145px;
+        min-height: 0;
+    }
+
+    .hero-image-track {
+        gap: 10px;
+        animation-duration: 34s;
+    }
+
+    .hero-image-card {
+        width: 108px;
+        height: 132px;
+        flex-basis: 108px;
+        border-radius: 13px;
+    }
+
+    .hero-image-card:nth-child(3n) { height: 145px; }
+    .hero-image-card:nth-child(3n + 2) { height: 122px; }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+        margin-bottom: 8px;
+    }
+
+    h1 {
+        font-size: clamp(27px, 8vw, 36px);
+        line-height: 1.12;
+        letter-spacing: -1.3px;
+    }
+
+    .hero-description {
+        font-size: 11px;
+        line-height: 1.55;
+        margin-top: 9px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .start-btn { padding: 12px 18px; }
+    .hero-note { font-size: 8px; }
+}
+
+/* Қысқа экранды ноутбуктерде де бір экранға сыйдыру */
+@media (max-height: 760px) and (min-width: 851px) {
+    .hero { padding-top: 88px; padding-bottom: 18px; }
+    .hero-visual { height: 165px; }
+    .hero-image-card { height: 145px; }
+    .hero-image-card:nth-child(3n) { height: 160px; }
+    .hero-image-card:nth-child(3n + 2) { height: 135px; }
+    h1 { font-size: 43px; }
+    .hero-description { margin-top: 8px; font-size: 12px; }
+    .hero-buttons { margin-top: 12px; }
+}
+
+
+
+/* FINAL MARQUEE TUNING: larger near-square images, centered narrower lane */
+.hero-visual {
+    width: min(88%, 1160px);
+    height: 250px;
+    min-height: 0;
+    margin: 0 auto 10px;
+    transform: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.hero-image-track {
+    gap: 20px;
+    animation-duration: 48s;
+}
+
+.hero-image-card {
+    width: 210px;
+    height: 190px;
+    flex: 0 0 210px;
+    border-radius: 18px;
+}
+
+.hero-image-card:nth-child(3n) {
+    height: 210px;
+    transform: translateY(-5px) rotate(1.5deg);
+}
+
+.hero-image-card:nth-child(3n + 2) {
+    height: 180px;
+    transform: translateY(5px) rotate(-1deg);
+}
+
+@media (max-width: 850px) {
+    .hero-visual {
+        width: 94%;
+        height: 220px;
+        min-height: 0;
+        transform: none;
+        margin: 0 auto 8px;
+    }
+    .hero-image-card {
+        width: 180px;
+        height: 165px;
+        flex-basis: 180px;
+    }
+    .hero-image-card:nth-child(3n) { height: 180px; }
+    .hero-image-card:nth-child(3n + 2) { height: 155px; }
+}
+
+@media (max-width: 480px) {
+    .hero-visual {
+        width: 96%;
+        height: 175px;
+        min-height: 0;
+    }
+    .hero-image-track {
+        gap: 12px;
+        animation-duration: 38s;
+    }
+    .hero-image-card {
+        width: 145px;
+        height: 135px;
+        flex-basis: 145px;
+        border-radius: 14px;
+    }
+    .hero-image-card:nth-child(3n) { height: 148px; }
+    .hero-image-card:nth-child(3n + 2) { height: 125px; }
+}
+
+@media (max-height: 760px) and (min-width: 851px) {
+    .hero-visual { width: min(88%, 1160px); height: 215px; }
+    .hero-image-card { width: 185px; height: 165px; flex-basis: 185px; }
+    .hero-image-card:nth-child(3n) { height: 180px; }
+    .hero-image-card:nth-child(3n + 2) { height: 155px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">A</div>
+        ARCHEON
+    </div>
+
+    <nav>
+        <a href="#home">Басты бет</a>
+        <a href="#about">Платформа туралы</a>
+        <a href="#technology">Мүмкіндіктер</a>
+    </nav>
+
+    <div class="lang">ҚАЗ ▾</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span></span>
+            DIGITAL ARCHAEOLOGY PLATFORM
+        </div>
+
+        <h1>
+            Өткенді зертте.
+            <span>Болашақты болжа.</span>
+        </h1>
+
+        <p class="hero-description">
+            Тарих пен археологияны жасанды интеллект
+            және цифрлық технологиялармен ұштастырған
+            жаңа білім кеңістігі.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="negizgi.html" class="start-btn">
+                ЗЕРТТЕУДІ БАСТАУ
+                <span>→</span>
+            </a>
+
+            <div class="hero-note">
+                EXPLORE THE DIGITAL PAST
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-visual" aria-label="ARCHEON археологиялық суреттер галереясы">
+        <div class="hero-image-track">
+            <div class="hero-image-card"><img src="b1.jpg" alt="Сақ дәуірінің алтын артефактісі"></div>
+            <div class="hero-image-card"><img src="b2.jpg" alt="Тас дәуірі"></div>
+            <div class="hero-image-card"><img src="b3.jpg" alt="Археологиялық зерттеу жұмыстары"></div>
+            <div class="hero-image-card"><img src="b4.jpg" alt="Қола дәуірі"></div>
+            <div class="hero-image-card"><img src="b5.jpg" alt="Археологиялық жерлеу ескерткіші"></div>
+            <div class="hero-image-card"><img src="b6.jpg" alt="Темір дәуірі"></div>
+
+            <!-- Қайталау: анимация үзілмей жалғасуы үшін -->
+            <div class="hero-image-card" aria-hidden="true"><img src="b1.jpg" alt=""></div>
+            <div class="hero-image-card" aria-hidden="true"><img src="b2.jpg" alt=""></div>
+            <div class="hero-image-card" aria-hidden="true"><img src="b3.jpg" alt=""></div>
+            <div class="hero-image-card" aria-hidden="true"><img src="b4.jpg" alt=""></div>
+            <div class="hero-image-card" aria-hidden="true"><img src="b5.jpg" alt=""></div>
+            <div class="hero-image-card" aria-hidden="true"><img src="b6.jpg" alt=""></div>
+        </div>
+    </div>
+
+</section>
+
+<section class="intro" id="about">
+
+    <div class="section-label">
+        ABOUT ARCHEON
+    </div>
+
+    <h2>Тарих пен технологияның тоғысуы</h2>
+
+    <p>
+        ARCHEON — археологиялық мұраны зерттеу,
+        тарихи білімді жүйелеу және заманауи
+        цифрлық технологиялар арқылы білім беру
+        үдерісін жетілдіруге бағытталған платформа.
+    </p>
+
+</section>
+
+<section class="tech-strip" id="technology">
+
+    <div class="tech-item">
+        <div class="tech-icon">✧</div>
+        <h3>Artificial Intelligence</h3>
+        <p>Жасанды интеллект арқылы тарихи ақпаратты зерттеу және білім алу.</p>
+    </div>
+
+    <div class="tech-item">
+        <div class="tech-icon">⌘</div>
+        <h3>Digital Research</h3>
+        <p>Археологиялық деректерді цифрлық кеңістікте жүйелеу.</p>
+    </div>
+
+    <div class="tech-item">
+        <div class="tech-icon">◇</div>
+        <h3>Virtual Heritage</h3>
+        <p>Тарихи мұраны жаңа технологиялар арқылы танып-білу.</p>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <strong>ARCHEON</strong>
+    <p>© 2026 ARCHEON | DIGITAL ARCHAEOLOGY PLATFORM</p>
+</footer>
+
+</body>
+</html>

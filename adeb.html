@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7FAFF">
+<title>ARCHEON — Пайдаланылған әдебиеттер</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#F7FAFF;--ice:#E8F3FF;--light:#DCEEFF;--blue:#78B9E8;
+  --accent:#347DB8;--primary:#28669D;--navy:#153B60;--text:#253B50;
+  --muted:#7891A8;--line:#DCE8F3;--shadow:0 12px 35px rgba(21,59,96,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',sans-serif;color:var(--text);background:radial-gradient(circle at 50% 0%,#E8F3FF 0,#F7FAFF 48%,#fff 100%)}
+a{color:inherit}
+.top{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(18px,4vw,64px);border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;letter-spacing:.12em;text-decoration:none}
+.brand-mark{width:36px;height:36px;border:1px solid var(--blue);border-radius:11px;display:grid;place-items:center;background:var(--ice);color:var(--primary)}
+.top-title{color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase;text-align:center}
+.back{color:var(--primary);text-decoration:none;border:1px solid var(--line);background:white;padding:10px 14px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap;transition:.2s}
+.back:hover{background:var(--ice);border-color:var(--blue);transform:translateY(-1px)}
+main{max-width:1180px;margin:0 auto;padding:54px clamp(18px,4vw,48px) 72px}
+.hero{text-align:center;padding:20px 0 35px}
+.eyebrow{font-size:10px;letter-spacing:.19em;color:var(--accent);font-weight:800}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.15;color:var(--navy);margin:13px 0 12px;letter-spacing:-1.2px}
+.intro{max-width:720px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.85}
+.hero-line{width:64px;height:3px;border-radius:5px;background:var(--blue);margin:24px auto 0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 28px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;max-width:440px;position:relative}
+.search input{width:100%;padding:13px 16px 13px 42px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.9);font:inherit;font-size:12px;color:var(--text);outline:none}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(120,185,232,.15)}
+.search:before{content:'⌕';position:absolute;left:15px;top:7px;font-size:24px;color:var(--muted)}
+.count{font-size:11px;color:var(--muted);font-weight:700}
+.section{margin:34px 0}
+.section-head{display:flex;align-items:center;gap:12px;margin:0 0 15px}
+.section-icon{width:34px;height:34px;border:1px solid #C5DFF3;border-radius:10px;background:var(--ice);display:grid;place-items:center;color:var(--primary);font-size:16px}
+h2{font-size:17px;color:var(--navy);margin:0;font-weight:800}
+.section-note{font-size:10px;color:var(--muted);margin:4px 0 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.ref-card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:14px;padding:19px 20px;box-shadow:0 5px 18px rgba(21,59,96,.035);transition:.2s;min-width:0}
+.ref-card:hover{border-color:#B8D7EF;box-shadow:var(--shadow);transform:translateY(-2px)}
+.ref-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
+.kind{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);background:var(--ice);border:1px solid #D2E6F6;border-radius:999px;padding:5px 9px;font-weight:800}
+.num{font-size:10px;color:#A3B5C6;font-weight:800}
+.ref-title{font-size:14px;line-height:1.55;color:var(--navy);font-weight:800;margin:0 0 7px}
+.meta{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 12px}
+.desc{font-size:11px;line-height:1.75;color:#617C94;margin:0 0 14px}
+.source-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--primary);font-size:11px;font-weight:800;border-bottom:1px solid #B8D7EF;padding-bottom:3px}
+.source-link:hover{color:var(--navy);border-color:var(--primary)}
+.source-link span{font-size:14px}
+.empty{display:none;text-align:center;padding:30px;border:1px dashed #C5DFF3;border-radius:12px;color:var(--muted);font-size:12px;background:rgba(255,255,255,.6)}
+.note{margin-top:34px;padding:17px 19px;border:1px solid #C5DFF3;border-radius:12px;background:#F5FAFF;color:var(--muted);font-size:11px;line-height:1.8}
+.note strong{color:var(--primary)}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:10px;letter-spacing:.04em;background:rgba(255,255,255,.65)}
+@media(max-width:700px){.top{min-height:64px;padding:10px 14px}.top-title{display:none}.cards{grid-template-columns:1fr}main{padding-top:34px}.ref-card{padding:17px}.toolbar{align-items:stretch}.count{width:100%}}
+@media(max-width:420px){.brand{font-size:12px;letter-spacing:.08em}.brand-mark{width:31px;height:31px}.back{padding:9px 10px;font-size:11px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="negizgi.html">← Басты бетке</a>
+  <a class="brand" href="negizgi.html"><span class="brand-mark">A</span><span>ARCHEON <span style="color:var(--muted);font-weight:400">LIBRARY</span></span></a>
+  <div class="top-title">ҒЫЛЫМИ ДЕРЕККӨЗДЕР · БИБЛИОГРАФИЯ</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">ARCHEON · ЗЕРТТЕУ БӨЛІМІ</div>
+    <h1>Пайдаланылған әдебиеттер</h1>
+    <p class="intro">Қазақстанның ежелгі тарихы, қола және ерте темір дәуірі, сақ мәдениеті, Бесшатыр қорымы, Тасмола және Беғазы-Дәндібай ескерткіштері бойынша пайдаланылған ғылыми еңбектер мен тексерілген электрондық дереккөздер.</p>
+    <div class="hero-line"></div>
+  </section>
+
+  <div class="toolbar">
+    <label class="search"><input id="searchInput" type="search" placeholder="Кітап, автор немесе тақырып бойынша іздеу..." aria-label="Әдебиеттерді іздеу"></label>
+    <div class="count" id="count">10 дереккөз</div>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><div class="section-icon">▤</div><div><h2>Ғылыми кітаптар мен монографиялар</h2><p class="section-note">Негізгі археологиялық зерттеулер мен академиялық басылымдар</p></div></div>
+    <div class="cards">
+      <article class="ref-card" data-search="акишев кушаев древняя культура саков усуней или бесшатыр 1963 монография">
+        <div class="ref-top"><span class="kind">Монография</span><span class="num">01</span></div>
+        <h3 class="ref-title">Акишев К. А., Кушаев Г. А. Древняя культура саков и усуней долины реки Или.</h3>
+        <p class="meta">Алма-Ата: Издательство Академии наук Казахской ССР, 1963. — 297–320 б. (каталогтарда бет саны әртүрлі көрсетіледі).</p>
+        <p class="desc">Іле аңғарындағы сақтар мен үйсіндердің материалдық мәдениеті, соның ішінде Бесшатыр қорымы мен қорған архитектурасы туралы іргелі еңбек.</p>
+        <a class="source-link" href="https://archeo-lib.kz/personali/a/akishev-kimal/drevnyaya-kultura-sakov-i-usunej-dolinyi-reki-ili.html" target="_blank" rel="noopener">Кітап туралы мәлімет <span>↗</span></a>
+        &nbsp; <a class="source-link" href="https://archaeology.kz/static/books/79e7c193b93f0ea266db14d5bd63b6d3.pdf" target="_blank" rel="noopener">PDF нұсқасы <span>↗</span></a>
+      </article>
+      <article class="ref-card" data-search="бейсенов варфоломеев касеналин памятники бегазы дандыбаевской культуры центрального казахстана 2014">
+        <div class="ref-top"><span class="kind">Монография</span><span class="num">02</span></div>
+        <h3 class="ref-title">Бейсенов А. З., Варфоломеев В. В., Касеналин А. Е. Памятники бегазы-дандыбаевской культуры Центрального Казахстана.</h3>
+        <p class="meta">Алматы: Ә. Х. Марғұлан атындағы Археология институты, 2014. — 192 б. + иллюстрациялар.</p>
+        <p class="desc">Беғазы-Дәндібай мәдениетінің археологиялық ескерткіштері, жерлеу құрылыстары мен материалдық мұрасын зерттеуге арналған ғылыми монография.</p>
+        <a class="source-link" href="https://archaeology.kz/heritages/112-begazy-qorymy" target="_blank" rel="noopener">Библиографиялық дерек <span>↗</span></a>
+      </article>
+      <article class="ref-card" data-search="бейсенов варфоломеев могильник бегазы центральный казахстан бегазы дандыбаевскую эпоху 2008">
+        <div class="ref-top"><span class="kind">Ғылыми кітап</span><span class="num">03</span></div>
+        <h3 class="ref-title">Бейсенов А. З., Варфоломеев В. В. Могильник Бегазы. Центральный Казахстан в бегазы-дандыбаевскую эпоху.</h3>
+        <p class="meta">Алматы: Інжу-Маржан, 2008. — 112 б.</p>
+        <p class="desc">Беғазы қорымының құрылымы мен кейінгі қола дәуіріндегі Орталық Қазақстанның тарихи-мәдени ортасын қарастырады.</p>
+        <a class="source-link" href="https://archaeology.kz/heritages/112-begazy-qorymy" target="_blank" rel="noopener">Еңбек көрсетілген дерек <span>↗</span></a>
+      </article>
+      <article class="ref-card" data-search="маргулан орталық қазақстандағы беғазы дәндібай мәдениеті 1979">
+        <div class="ref-top"><span class="kind">Монография</span><span class="num">04</span></div>
+        <h3 class="ref-title">Марғұлан Ә. Х. Орталық Қазақстандағы Беғазы-Дәндібай мәдениеті.</h3>
+        <p class="meta">Алматы, 1979.</p>
+        <p class="desc">Орталық Қазақстанның кейінгі қола дәуірі ескерткіштерін жүйелі зерттеген классикалық еңбек. Мәдениеттің қалыптасуы мен сәулеттік жерлеу құрылыстарын түсіндіруге көмектеседі.</p>
+        <a class="source-link" href="https://archeo.kz/media/library/libraryemployer/Z4S3NSLYNRHNZNFMSDDEYQ5CEQ.pdf" target="_blank" rel="noopener">Археология институты материалдары <span>↗</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="section-icon">▧</div><div><h2>Ғылыми мақалалар мен конференция материалдары</h2><p class="section-note">Археологиялық жаңалықтар, мерзімдеу және ескерткіштерді зерттеу</p></div></div>
+    <div class="cards">
+      <article class="ref-card" data-search="тасмола мәдениетінің аза тұту ғұрыптық кешендері болатбекқызы самғар ақынжанов оқулары 2023">
+        <div class="ref-top"><span class="kind">Ғылыми мақала</span><span class="num">05</span></div>
+        <h3 class="ref-title">Болатбекқызы С. Тасмола мәдениетінің аза-тұту ғұрыптық кешендері.</h3>
+        <p class="meta">«Ақышжанов оқулары – 2023» ғылыми материалдар жинағы.</p>
+        <p class="desc">Тасмола мәдениетінің ғұрыптық кешендері, «мұртты обалар» және жерлеу-еске алу дәстүрлері туралы зерттеу.</p>
+        <a class="source-link" href="https://archeo-aqynzhan.kz/media/blog/fileitem/O4NJA7HREFAJBM2V2OS2IS6XVE.pdf" target="_blank" rel="noopener">Мақаланы PDF форматында оқу <span>↗</span></a>
+      </article>
+      <article class="ref-card" data-search="architectural features burial sites elite begazy dandybai culture begazy necropolis 2014">
+        <div class="ref-top"><span class="kind">Ғылыми мақала</span><span class="num">06</span></div>
+        <h3 class="ref-title">Architectural Features of the Burial Sites for Elite of Begazy–Dandybai Culture of Central Eurasia.</h3>
+        <p class="meta">Procedia — Social and Behavioral Sciences, vol. 122, 2014, pp. 348–352. DOI: 10.1016/j.sbspro.2014.01.1351.</p>
+        <p class="desc">Беғазы-Дәндібай мәдениетінің элиталық жерлеу құрылыстарының сәулеттік ерекшеліктерін талдайды.</p>
+        <a class="source-link" href="https://doi.org/10.1016/j.sbspro.2014.01.1351" target="_blank" rel="noopener">Мақаланы ашу <span>↗</span></a>
+      </article>
+      <article class="ref-card" data-search="варфоломеев тесиктас бегазы дандыбай қорымы 2023 археология">
+        <div class="ref-top"><span class="kind">Журнал мақаласы</span><span class="num">07</span></div>
+        <h3 class="ref-title">Варфоломеев В. В. Тесіктас беғазы-дәндібай қорымынан табылған ерекше жерлеу.</h3>
+        <p class="meta">Қазақстан археологиясы, № 4 (22), 2023. — 112–126 б.</p>
+        <p class="desc">Кейінгі қола дәуіріндегі жерлеу рәсімдері мен археологиялық олжаларды талдайтын зерттеу.</p>
+        <a class="source-link" href="https://www.archeokz.kz/index.php/archeokz/article/download/392/329/1564" target="_blank" rel="noopener">Мақаланы оқу (PDF) <span>↗</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="section-icon">◎</div><div><h2>Электрондық энциклопедиялар мен ресми сайттар</h2><p class="section-note">Ескерткіштер туралы тексерілген цифрлық дереккөздер</p></div></div>
+    <div class="cards">
+      <article class="ref-card" data-search="archaeology.kz бесшатыр қорымы археологиялық мұра">
+        <div class="ref-top"><span class="kind">Археологиялық база</span><span class="num">08</span></div>
+        <h3 class="ref-title">«Бесшатыр қорымы» — Archaeology.kz.</h3>
+        <p class="meta">Ә. Х. Марғұлан атындағы Археология институтының археологиялық мұра порталы.</p>
+        <p class="desc">Қорымның орналасуы, мерзімі, құрылымы, археологиялық зерттелу тарихы және ғылыми әдебиеттер тізімі берілген.</p>
+        <a class="source-link" href="https://archaeology.kz/heritages/51-besshatyr-qorymy" target="_blank" rel="noopener">Бесшатыр дерекқоры <span>↗</span></a>
+      </article>
+      <article class="ref-card" data-search="e-history бесшатыр қорымы сақ патша қорғандары">
+        <div class="ref-top"><span class="kind">Тарихи портал</span><span class="num">09</span></div>
+        <h3 class="ref-title">«Бесшатыр қорымы» — Қазақстан тарихы порталы, e-history.kz.</h3>
+        <p class="meta">Қазақстан тарихы бойынша электрондық білім беру ресурсы.</p>
+        <p class="desc">Бесшатыр қорғандарының орналасуы, саны мен «патша қорғандары» атауы туралы қысқаша тарихи мәлімет.</p>
+        <a class="source-link" href="https://e-history.kz/media/scorm/187/116/text/text.htm" target="_blank" rel="noopener">Материалды оқу <span>↗</span></a>
+      </article>
+      <article class="ref-card" data-search="тасмола мәдениеті бегазы дандыбай археология экспедиция зерттеулер">
+        <div class="ref-top"><span class="kind">Ғылыми портал</span><span class="num">10</span></div>
+        <h3 class="ref-title">«Беғазы-Дәндібай және Тасмола мәдениеттері бойынша зерттеулер» — Archaeology.kz.</h3>
+        <p class="meta">Археологиялық экспедициялар мен далалық зерттеулер материалдары.</p>
+        <p class="desc">Беғазы қорымы, Тасмола мәдениеті және археологиялық ескерткіштерді зерттеу жұмыстары туралы деректер.</p>
+        <a class="source-link" href="https://archaeology.kz/expeditions/897-begazy-dandibai-zhane-tasmola-madenietteri-boiynsha-zertteuler" target="_blank" rel="noopener">Зерттеу материалдары <span>↗</span></a>
+      </article>
+      <article class="ref-card" data-search="kazakhstan travel бесшатыр сақ қорғандары алтын емел ресми">
+        <div class="ref-top"><span class="kind">Ресми туристік ресурс</span><span class="num">11</span></div>
+        <h3 class="ref-title">«Бесшатыр сақ қорғандары» — Kazakhstan.travel.</h3>
+        <p class="meta">Қазақстанның туристік ақпараттық порталы.</p>
+        <p class="desc">Бесшатыр ескерткішінің географиялық орналасуы мен тарихи-мәдени сипаттамасы.</p>
+        <a class="source-link" href="https://kazakhstan.travel/kz/attractions/209" target="_blank" rel="noopener">Нысан парақшасы <span>↗</span></a>
+      </article>
+      <article class="ref-card" data-search="e-history беғазы дәндібай мәдениеті қола дәуірі">
+        <div class="ref-top"><span class="kind">Тарихи портал</span><span class="num">12</span></div>
+        <h3 class="ref-title">«Беғазы-Дәндібай мәдениеті» — Қазақстан тарихы порталы, e-history.kz.</h3>
+        <p class="meta">Қазақстан тарихы бойынша электрондық энциклопедиялық материал.</p>
+        <p class="desc">Орталық Қазақстанның кейінгі қола дәуіріндегі мәдениеті мен негізгі ескерткіштері туралы ақпарат.</p>
+        <a class="source-link" href="https://e-history.kz/kz/history-of-kazakhstan/show/8705" target="_blank" rel="noopener">Материалды оқу <span>↗</span></a>
+      </article>
+    </div>
+    <div class="empty" id="empty">Іздеу бойынша дереккөз табылмады.</div>
+  </section>
+
+  <div class="note"><strong>Ескерту.</strong> Бұл тізім ARCHEON жобасының тарихи-археологиялық мазмұнын дайындауға арналған. Кітаптың толық мәтіні ашық қолжетімді болмауы мүмкін; кейбір сілтемелер библиографиялық сипаттамаға немесе ғылыми басылым бетіне апарады. Электрондық ресурстарға соңғы қаралған күн: 17.12.2026.</div>
+</main>
+<footer>© ARCHEON · Қазақстанның археологиялық мұрасын цифрлық форматта таныту</footer>
+<script>
+const input=document.getElementById('searchInput');
+const cards=[...document.querySelectorAll('.ref-card')];
+const count=document.getElementById('count');
+const empty=document.getElementById('empty');
+input.addEventListener('input',()=>{
+ const q=input.value.trim().toLocaleLowerCase('kk');
+ let shown=0;
+ cards.forEach(card=>{
+  const match=(card.innerText+' '+(card.dataset.search||'')).toLocaleLowerCase('kk').includes(q);
+  card.style.display=match?'':'none';
+  if(match)shown++;
+ });
+ count.textContent=shown+' дереккөз көрсетілді';
+ empty.style.display=shown?'none':'block';
+});
+</script>
+</body>
+</html>
